@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "../css/sidebar.css";
-import Logo from "../images/logo.png";
+import Logo from "../images/apralogo.png";
 
 export const Sidebar = ({ open, setOpen }) => {
   const role = atob(localStorage.getItem("role")); // admin / user / crypto
@@ -164,7 +164,7 @@ export const Sidebar = ({ open, setOpen }) => {
       {/* Sidebar */}
       <div
         className={`fixed top-0 left-0 h-full w-64 p-4 flex flex-col
-          bg-blue-500 bg-cover bg-no-repeat bg-center bg-blend-soft-light 
+          bg-violet-500 bg-cover bg-no-repeat bg-center bg-blend-soft-light 
           shadow-xl z-40 transform transition-transform duration-300 ease-in-out
           md:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
@@ -180,7 +180,7 @@ export const Sidebar = ({ open, setOpen }) => {
         <div className="flex-shrink-0 p-4 ml-5">
           <div className="ml-6 rounded-full h-24 w-24 bg-white flex items-center justify-center">
             <Link to={"/dashboard"}>
-              <img src={Logo} className="w-20" alt="Spay Logo" />
+              <img src={Logo} className="w-100" alt="Spay Logo" />
             </Link>
           </div>
         </div>

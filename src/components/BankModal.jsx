@@ -52,10 +52,10 @@ export const BankModal = ({ showModal, handleModal, activeTab, refreshTable }) =
             onClick={(e) => e.stopPropagation()}
           >
             <div
-              className="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 
+              className="bg-gradient-to-r from-[#FFD6A6] to-[#FFF1E0] 
               font-medium rounded-t-lg text-sm px-5 py-3 flex justify-between items-center"
             >
-              <h4 className="font-bold text-white text-lg py-2">
+              <h4 className="font-bold text-lg py-2">
                 {activeTab === "payin" ? "Add Payin Bank" : "Add Payout Bank"}
               </h4>
               <Button
@@ -110,7 +110,7 @@ export const BankModal = ({ showModal, handleModal, activeTab, refreshTable }) =
                 <Button
                   type="submit"
                   disabled={loading}
-                  className={`cursor-pointer text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
+                  className={`cursor-pointer bg-gradient-to-t from-[#b58351] to-[#b6916d] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
                 >
                   {loading ? "Saving..." : "Save"}
                 </Button>

@@ -1,97 +1,102 @@
-import { useEffect, useRef, useState, useMemo } from "react";
+import React from "react";
+import Chart from "react-apexcharts";
 
 export const LineChart = ({ data }) => {
-  const chartRef = useRef(null);
+  const labels = data?.map(item => item.month || item.month_name) ?? [];
+  const dataset = data?.map(item => Number(item.count || item.total) || 0) ?? [];
 
-  // Prepare data safely, fallback 0 values if missing
-  const chartData = useMemo(() => {
-    // If data exists, map month names and totals
-    if (Array.isArray(data) && data.length > 0) {
-      return data.map((item) => ({
-        month_name: item.month_name || "Month",
-        total: Number(item.total) || 0,
-      }));
-    }
-    // Fallback for empty data: 12 months with 0 totals
-    const months = [
-      "Jan","Feb","Mar","Apr","May","Jun",
-      "Jul","Aug","Sep","Oct","Nov","Dec"
-    ];
-    return months.map((month) => ({ month_name: month, total: 0 }));
-  }, [data]);
+  const options = {
+    chart: {
+      type: "area",
+      toolbar: { show: false },
+      animations: {
+        enabled: true,
+        easing: "easeinout",
+        speed: 900,
+      },
+      foreColor: "#5A3A2A",
+    },
 
-  const amount = chartData.map((item) => item.total);
-  const months = chartData.map((item) => item.month_name);
+    colors: ["#C8A45D"], // Gold line
 
-  useEffect(() => {
-    if (window.ApexCharts && chartRef.current) {
-      const options = {
-        chart: {
-          height: "100%",
-          maxWidth: "100%",
-          type: "area",
-          fontFamily: "Inter, sans-serif",
-          dropShadow: { enabled: false },
-          toolbar: { show: false },
-          animations: { enabled: false },
-        },
-        tooltip: {
-          enabled: true,
-          x: { show: false },
-        },
-        fill: {
-          type: "gradient",
-          gradient: {
-            opacityFrom: 0.55,
-            opacityTo: 0,
-            shade: "#615141",
-            gradientToColors: ["#615141"],
-          },
-        },
-        dataLabels: { enabled: false },
-        stroke: { width: 6 },
-        grid: {
-          show: false,
-          strokeDashArray: 4,
-          padding: { left: 2, right: 2, top: 0 },
-        },
-        series: [
+    stroke: {
+      curve: "smooth",
+      width: 3,
+    },
+
+    fill: {
+      type: "gradient",
+      gradient: {
+        shade: "light",
+        type: "vertical",
+        opacityFrom: 0.25,
+        opacityTo: 0,
+        stops: [0, 80, 100],
+        colorStops: [
           {
-            name: "Transactions",
-            data: amount,
-            color: "#b58351",
+            offset: 0,
+            color: "rgba(200,164,93,0.25)", // soft gold
+            opacity: 0.25,
+          },
+          {
+            offset: 100,
+            color: "rgba(200,164,93,0.05)",
+            opacity: 0,
           },
         ],
-        xaxis: {
-          categories: months,
-          labels: { show: true },
-          axisBorder: { show: true },
-          axisTicks: { show: true },
+      },
+    },
+
+    xaxis: {
+      categories: labels,
+      labels: {
+        style: {
+          colors: "#5A3A2A",
+          fontSize: "13px",
         },
-        yaxis: { show: true },
-      };
+      },
+      axisBorder: { color: "rgba(200,164,93,0.3)" },
+      axisTicks: { color: "rgba(200,164,93,0.3)" },
+    },
 
-      const chart = new window.ApexCharts(chartRef.current, options);
-      chart.render();
+    yaxis: {
+      labels: {
+        style: {
+          colors: "#5A3A2A",
+          fontSize: "13px",
+        },
+      },
+    },
 
-      return () => chart.destroy();
-    }
-  }, [amount, months]);
+    grid: {
+      borderColor: "rgba(200,164,93,0.1)",
+    },
+
+    tooltip: {
+      theme: "light",
+      style: { fontFamily: "Inter, sans-serif" },
+      fillSeriesColor: false,
+      marker: { show: false },
+      x: { show: true },
+    },
+
+    legend: {
+      show: true,
+      position: "bottom",
+      labels: { colors: "#5A3A2A" },
+    },
+  };
+
+  const series = [
+    {
+      name: "Monthly Orders",
+      data: dataset,
+    },
+  ];
 
   return (
-    <div className="max-w-3xl w-full bg-white rounded-lg shadow-sm p-4 md:p-6">
-      <div className="flex justify-between">
-        <div>
-          <h5 className="leading-none text-3xl font-bold text-gray-900 pb-2">
-            {amount.reduce((a, b) => a + b, 0)}
-          </h5>
-          <p className="text-base font-normal text-gray-500">
-            Transactions this year
-          </p>
-        </div>
-      </div>
-      {/* Always render chart */}
-      <div className="py-6" ref={chartRef}></div>
+    <div className="w-full h-[300px] bg-[#FFF7EF] rounded-xl p-4 md:p-6 shadow-md">
+      <Chart options={options} series={series} type="area" height="100%" />
     </div>
   );
 };

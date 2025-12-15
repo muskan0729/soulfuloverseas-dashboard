@@ -16,7 +16,7 @@ export const ViewComplain = () => {
   const [showImageModal, setShowImageModal] = useState(false);
   const [ticketData, setTicketData] = useState([]);
   const [editData, setEditData] = useState(null);
- 
+
   const toast = useToast();
   const navigate = useNavigate();
   const { execute: executeTicket, loading: creating } =
@@ -54,7 +54,7 @@ export const ViewComplain = () => {
   useEffect(() => {
     if (data?.data) {
       const formattedData = data.data.map((item) => ({
-        id:item.id ?? "N/A",
+        id: item.id ?? "N/A",
         ticket_id: item.ticket_id ?? "N/A",
         user_name: item.user?.name ?? "N/A",
         subject: item.subject ?? "N/A",
@@ -279,14 +279,11 @@ export const ViewComplain = () => {
               onClick={() => {
                 setEditData(null);
                 setShowModal(true);
-              }}  
+              }}
               className="bg-white border border-sky-200 text-sky-800 font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-sky-50 hover:border-sky-300 transition-all duration-200"
             >
               Raise Complain
             </Button>
-
-
-
           </div>
 
           <Table
@@ -296,8 +293,6 @@ export const ViewComplain = () => {
             endPoint="/delete-ticket"
             setData={setTicketData}
           />
-
-
         </div>
       </div>
 
@@ -312,7 +307,7 @@ export const ViewComplain = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div
-              className="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 
+              className="text-white bg-gradient-to-t from-[#b58351] to-[#b6916d] 
             font-medium rounded-t-lg text-sm px-5 py-3 flex justify-between items-center"
             >
               <h4 className="font-bold text-white text-lg py-2">
@@ -336,8 +331,9 @@ export const ViewComplain = () => {
                     value={ticketFormData.user_id}
                     onChange={handleChange}
                     placeholder="User Id"
-                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${errors?.user_id ? "border-red-500" : "border-gray-300"
-                      }`}
+                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${
+                      errors?.user_id ? "border-red-500" : "border-gray-300"
+                    }`}
                     required
                   />
                 </div>
@@ -350,8 +346,9 @@ export const ViewComplain = () => {
                     value={ticketFormData.subject}
                     onChange={handleChange}
                     placeholder="Subject"
-                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${errors?.subject ? "border-red-500" : "border-gray-300"
-                      }`}
+                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${
+                      errors?.subject ? "border-red-500" : "border-gray-300"
+                    }`}
                     required
                   />
                 </div>
@@ -363,8 +360,9 @@ export const ViewComplain = () => {
                     value={ticketFormData.description}
                     onChange={handleChange}
                     placeholder="Description"
-                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${errors?.description ? "border-red-500" : "border-gray-300"
-                      }`}
+                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${
+                      errors?.description ? "border-red-500" : "border-gray-300"
+                    }`}
                     rows={4}
                     required
                   />
@@ -376,8 +374,9 @@ export const ViewComplain = () => {
                     type="file"
                     name="attachment"
                     onChange={handleChange}
-                    className={`block px-2.5 pb-2.5 pt-2 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${errors?.attachment ? "border-red-500" : "border-gray-300"
-                      }`}
+                    className={`block px-2.5 pb-2.5 pt-2 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${
+                      errors?.attachment ? "border-red-500" : "border-gray-300"
+                    }`}
                   />
                 </div>
 
@@ -389,8 +388,9 @@ export const ViewComplain = () => {
                     value={ticketFormData.assigned_to}
                     onChange={handleChange}
                     placeholder="Assigned To"
-                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${errors?.assigned_to ? "border-red-500" : "border-gray-300"
-                      }`}
+                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${
+                      errors?.assigned_to ? "border-red-500" : "border-gray-300"
+                    }`}
                     required
                   />
                 </div>
@@ -400,15 +400,15 @@ export const ViewComplain = () => {
                 <Button
                   type="submit"
                   disabled={creating || updating}
-                  className="cursor-pointer text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center"
+                  className="cursor-pointer text-white bg-gradient-to-t from-[#b58351] to-[#b6916d] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center"
                 >
                   {editData
                     ? updating
                       ? "Updating..."
                       : "Update"
                     : creating
-                      ? "Submitting..."
-                      : "Submit"}
+                    ? "Submitting..."
+                    : "Submit"}
                 </Button>
               </div>
             </form>

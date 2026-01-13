@@ -81,7 +81,7 @@ const UpiStatement = () => {
 
         showstatus: (
           <span
-            className={`px-2 py-1 rounded-full text-sm font-medium ${
+            className={`py-1 rounded-full text-sm font-medium ${
               statusClasses[item.status] ?? "bg-gray-100 text-gray-800"
             }`}
           >
@@ -107,7 +107,7 @@ const UpiStatement = () => {
   return (
     <div className="p-4 space-y-4">
       {/* Header */}
-      <div className="bg-gradient-to-t from-sky-500 to-indigo-500 rounded-lg flex justify-between items-center p-4 shadow-md">
+      <div className="bg-gradient-to-t from-[#b58351] to-[#b6916d]  rounded-lg flex justify-between items-center p-4 shadow-md">
         <h4 className="font-bold text-white text-xl">Upi Statement</h4>
       </div>
 

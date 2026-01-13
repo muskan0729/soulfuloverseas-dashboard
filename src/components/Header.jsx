@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom"; // ✅ add us
 import { usePost } from "../hooks/usePost";
 import useAutoFetch from "../hooks/useAutoFetch";
 import { useGet } from "../hooks/useGet";
+import Prof from "../images/prof.png";
 
 export const Header = ({ onMenuClick }) => {
   const navigate = useNavigate();
@@ -63,19 +64,21 @@ export const Header = ({ onMenuClick }) => {
   };
 
   return (
-    <nav className="flex items-center justify-between w-full px-4 py-3 bg-white shadow-lg shadow-indigo-500/50">
+    //<nav className="flex items-center justify-between w-full px-4 py-3 bg-white shadow-lg shadow-indigo-500/50">
+      <nav className="h-16 flex items-center justify-between px-4 bg-white shadow-md">
+
       <div className="flex items-center gap-4">
-        <button onClick={onMenuClick} className="md:hidden text-2xl text-blue-600">☰</button>
+        <button onClick={onMenuClick} className="md:hidden text-2xl text-[#ac7069]">☰</button>
 
         {/* Role Toggle button: ✅ only on dashboard page */}
-        {showButton && (
+        {/* {showButton && (
           <button
             onClick={handleToggleRole}
-            className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-lg text-sm font-medium"
+            className="bg-[#b58351] hover:bg-[#615141] text-white px-3 py-1 rounded-lg text-sm font-medium"
           >
             Switch Role: {role === "admin" ? "admin" : "crypto"}
           </button>
-        )}
+        )} */}
 
         {/* Stats */}
         {role !== "admin" && (
@@ -118,7 +121,8 @@ export const Header = ({ onMenuClick }) => {
         <button onClick={() => setOpen(!open)} className="flex items-center focus:outline-none">
           <img
             className="w-10 h-10 rounded-full border"
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRduYoJopcD2_WmDjt978P3pjTLl-oQX-ZsTOaof805POhNgFzpYEy5LnA&s"
+            //src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRduYoJopcD2_WmDjt978P3pjTLl-oQX-ZsTOaof805POhNgFzpYEy5LnA&s"
+            src={Prof}
             alt="profile"
           />
         </button>

@@ -28,26 +28,35 @@ import SpayGlidePGCancel from "../pages/SpayGlidePGCancel";
 import SpayGlidePGSuccess from "../pages/SpayGlidePGSuccess";
 import SpayGlidePGError from "../pages/SpayGlidePGError";
 import MerchantDetails from "../pages/MerchantDetails";
+import RegistrationForm from "../pages/RegistrationForm";
+import MerchantForm from "../pages/MerchantForm";
+import PreKYCSubmission from "../pages/PreKYCSubmission";
+import KYCVerification from "../pages/KYCVerification";
+
 
 const AppRoutes = () => {
-    return(
+    return (
         <Routes>
-            <Route path="/spay-glide-pgwidget" element={ <SpayGlidePGWidget/> } />
-            <Route path="/spay-glide-pgsuccess" element={ <SpayGlidePGSuccess/> } />
-            <Route path="/spay-glide-pgcancel" element={ <SpayGlidePGCancel/> } />
-            <Route path="/spay-glide-pgerror" element={ <SpayGlidePGError/> } />
+            <Route path="/spay-glide-pgwidget" element={<SpayGlidePGWidget />} />
+            <Route path="/spay-glide-pgsuccess" element={<SpayGlidePGSuccess />} />
+            <Route path="/spay-glide-pgcancel" element={<SpayGlidePGCancel />} />
+            <Route path="/spay-glide-pgerror" element={<SpayGlidePGError />} />
             <Route path="/" element={<LoginForm />} />
+            <Route path="/register" element={<RegistrationForm />} />
+            <Route path="/merchant-form" element={<MerchantForm />} />
+            <Route path="/preKYC" element={<PreKYCSubmission />} />
+            <Route path="/verifyKYC" element={<KYCVerification />} />
             <Route element={<Layout />}>
-                <Route 
-                    path="/profile" 
+                <Route
+                    path="/profile"
                     element={
                         <PrivateRoute>
                             <Profile />
                         </PrivateRoute>
                     }
                 />
-                <Route 
-                    path="/dashboard" 
+                <Route
+                    path="/dashboard"
                     element={
                         <PrivateRoute>
                             <Dashboard />
@@ -70,142 +79,142 @@ const AppRoutes = () => {
                         </PrivateRoute>
                     }
                 />
-                <Route 
+                <Route
                     path="/scheme"
                     element={
                         <PrivateRoute role={"admin"}>
                             <Scheme />
                         </PrivateRoute>
-                    } 
+                    }
                 />
                 <Route
                     path="/load-wallet"
                     element={
-                    <PrivateRoute role={"admin"}>
-                        <Loadwallet />
-                    </PrivateRoute>
+                        <PrivateRoute role={"admin"}>
+                            <Loadwallet />
+                        </PrivateRoute>
                     }
                 />
                 <Route
                     path="/payin-settlement"
                     element={
-                    <PrivateRoute role={"admin"}>
-                        <Payinsettlement />
-                    </PrivateRoute>
+                        <PrivateRoute role={"admin"}>
+                            <Payinsettlement />
+                        </PrivateRoute>
                     }
                 />
                 <Route
                     path="/member-list"
                     element={
-                    <PrivateRoute role={"admin"}>
-                        <Member />
-                    </PrivateRoute>
+                        <PrivateRoute role={"admin"}>
+                            <Member />
+                        </PrivateRoute>
                     }
                 />
                 <Route
                     path="/member-create"
                     element={
-                    <PrivateRoute role={"admin"}>
-                        <MemberOnboardForm />
-                    </PrivateRoute>
+                        <PrivateRoute role={"admin"}>
+                            <MemberOnboardForm />
+                        </PrivateRoute>
                     }
                 />
                 <Route
-                path = "/MerchantDetails/:id"
-                element = {
-                    <PrivateRoute role = {"admin"}>
-                        <MerchantDetails />
-                    </PrivateRoute>
-                }
+                    path="/MerchantDetails/:id"
+                    element={
+                        <PrivateRoute role={"admin"}>
+                            <MerchantDetails />
+                        </PrivateRoute>
+                    }
                 />
                 <Route
                     path="/upi-statement"
                     element={
-                    <PrivateRoute>
-                        <UpiStatement />
-                    </PrivateRoute>
+                        <PrivateRoute>
+                            <UpiStatement />
+                        </PrivateRoute>
                     }
                 />
                 <Route
                     path="/payout-statement"
                     element={
-                    <PrivateRoute>
-                        <PayoutStatement />
-                    </PrivateRoute>
+                        <PrivateRoute>
+                            <PayoutStatement />
+                        </PrivateRoute>
                     }
                 />
                 <Route
                     path="/crypto-statement"
                     element={
-                    <PrivateRoute>
-                        <CryptoStatement />
-                    </PrivateRoute>
+                        <PrivateRoute>
+                            <CryptoStatement />
+                        </PrivateRoute>
                     }
                 />
                 <Route
-  path="/file-upload"
-  element={
-    <PrivateRoute>
-      <FileUpload />
-    </PrivateRoute>
-  }
-/>
+                    path="/file-upload"
+                    element={
+                        <PrivateRoute>
+                            <FileUpload />
+                        </PrivateRoute>
+                    }
+                />
                 <Route
                     path="/view-complain"
                     element={
-                    <PrivateRoute>
-                        <ViewComplain />
-                    </PrivateRoute>
+                        <PrivateRoute>
+                            <ViewComplain />
+                        </PrivateRoute>
                     }
                 />
                 <Route
                     path="/onboard-bank"
                     element={
-                    <PrivateRoute role={"admin"}>
-                        <OnboardBank />
-                    </PrivateRoute>
+                        <PrivateRoute role={"admin"}>
+                            <OnboardBank />
+                        </PrivateRoute>
                     }
                 />
                 <Route
                     path="/payin-doc"
                     element={
-                    <PrivateRoute role={"user"}>
-                        <Payindoc />
-                    </PrivateRoute>
+                        <PrivateRoute role={"user"}>
+                            <Payindoc />
+                        </PrivateRoute>
                     }
                 />
                 <Route
                     path="/payout-doc"
                     element={
-                    <PrivateRoute role={"user"}>
-                        <PayoutDoc />
-                    </PrivateRoute>
+                        <PrivateRoute role={"user"}>
+                            <PayoutDoc />
+                        </PrivateRoute>
                     }
                 />
                 <Route
                     path="/topup-statement"
                     element={
-                    <PrivateRoute>
-                        <Acc_topup_settlement />
-                    </PrivateRoute>
+                        <PrivateRoute>
+                            <Acc_topup_settlement />
+                        </PrivateRoute>
                     }
                 />
                 <Route
                     path="/settlement-payin-statement"
                     element={
-                    <PrivateRoute>
-                        <Acc_upi_setlement />
-                    </PrivateRoute>
+                        <PrivateRoute>
+                            <Acc_upi_setlement />
+                        </PrivateRoute>
                     }
                 />
                 <Route
                     path="/api-settings"
                     element={
-                    <PrivateRoute>
-                        <ApiSetting />
-                    </PrivateRoute>
+                        <PrivateRoute>
+                            <ApiSetting />
+                        </PrivateRoute>
                     }
-                /> 
+                />
             </Route>
         </Routes>
     )

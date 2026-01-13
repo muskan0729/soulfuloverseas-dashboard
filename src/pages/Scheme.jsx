@@ -34,7 +34,7 @@ const Scheme = () => {
         action: (
           <Button
             onClick={() => handleEdit(item)}
-            className="bg-blue-500 hover:bg-blue-600 text-white text-xs font-medium px-3 py-1.5 rounded-md shadow-md transition"
+            className="bg-[#b58351] hover:bg-[#615141] text-white text-xs font-medium px-3 py-1.5 rounded-md shadow-md transition"
           >
             Edit
           </Button>
@@ -88,10 +88,10 @@ const Scheme = () => {
   return (
     <div className="p-4 space-y-4">
       {/* Header */}
-      <div className="bg-gradient-to-t from-sky-500 to-indigo-500 rounded-lg flex justify-between items-center p-4 shadow-md">
+      <div className="bg-gradient-to-t from-[#b58351] to-[#b6916d] rounded-lg flex justify-between items-center p-4 shadow-md">
         <h4 className="font-bold text-white text-xl">Scheme Manager</h4>
       <Button
-  className="bg-white border border-sky-200 text-sky-800 font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-sky-50 hover:border-sky-300 transition-all duration-200"
+  className="bg-white border border-[#FFD6A6] text-[#b58c64] font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-sky-50 hover:border-[#b58c64] transition-all duration-200"
   onClick={handleModal}
 >
   ADD NEW
@@ -118,11 +118,11 @@ const Scheme = () => {
           data={schemedata}
           className="shadow-lg rounded-lg overflow-hidden border border-gray-200"
           rowClassName={(rowIndex) =>
-            rowIndex % 2 === 0 ? "bg-white hover:bg-blue-50" : "bg-gray-50 hover:bg-blue-50"
+            rowIndex % 2 === 0 ? "bg-white hover:bg-[#ac7069]" : "bg-gray-50 hover:bg-[#ac7069]"
           }
           paginationClassName="flex justify-end gap-2 mt-4"
-          previousClassName="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md shadow-sm cursor-pointer transition"
-          nextClassName="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md shadow-sm cursor-pointer transition"
+          previousClassName="bg-[#b58351] hover:bg-[#615141] text-white px-3 py-1 rounded-md shadow-sm cursor-pointer transition"
+          nextClassName="bg-[#b58351] hover:bg-[#615141] text-white px-3 py-1 rounded-md shadow-sm cursor-pointer transition"
           showDateFilter={false}
           endPoint="/delete-scheme"
           refreshTable={refetch}

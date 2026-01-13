@@ -46,7 +46,7 @@ const PayinSettlement = () => {
           setSelectedUser(row);
           setShowModal(true);
         }}
-        className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-1.5 rounded-md shadow-md transition-all"
+        className="bg-[#615141] text-white text-sm font-medium px-4 py-1.5 rounded-md shadow-md transition-all"
       >
         Payin Settlement
       </Button>
@@ -86,7 +86,7 @@ const PayinSettlement = () => {
   return (
     <div className="p-4 space-y-4">
       {/* Header */}
-      <div className="bg-gradient-to-t from-sky-500 to-indigo-500 rounded-lg flex justify-between items-center p-4 shadow-md">
+      <div className="bg-gradient-to-t from-[#b58351] to-[#b6916d]  rounded-lg flex justify-between items-center p-4 shadow-md">
         <h4 className="font-bold text-white text-xl">Payin Settlement</h4>
       </div>
 
@@ -102,8 +102,8 @@ const PayinSettlement = () => {
           showStatusFilter={false}
           className="shadow-lg rounded-lg overflow-hidden border border-gray-200"
           paginationClassName="flex justify-end gap-2 mt-4"
-          previousClassName="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md shadow-sm cursor-pointer transition"
-          nextClassName="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md shadow-sm cursor-pointer transition"
+          previousClassName="bg-[#b58351] hover:bg-[#615141] text-white px-3 py-1 rounded-md shadow-sm cursor-pointer transition"
+          nextClassName="bg-[#b58351] hover:bg-[#615141] text-white px-3 py-1 rounded-md shadow-sm cursor-pointer transition"
         />
       )}
 
@@ -118,7 +118,7 @@ const PayinSettlement = () => {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex justify-between items-center bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 text-white rounded-t-lg px-5 py-3">
+            <div className="flex justify-between items-center bg-gradient-to-r from-[#FFD6A6] to-[#FFF1E0] rounded-t-lg px-5 py-3">
               <h3 className="text-lg font-semibold">
                 Payin Settlement for {selectedUser?.name}
               </h3>
@@ -143,7 +143,7 @@ const PayinSettlement = () => {
                   value={payinFormData.payin_wallet}
                   onChange={handleChange}
                   placeholder="Enter Amount"
-                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#ac7069] outline-none"
                 />
               </div>
 
@@ -155,14 +155,14 @@ const PayinSettlement = () => {
                   value={payinFormData.remark}
                   onChange={handleChange}
                   placeholder="Enter Remark"
-                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#ac7069] outline-none"
                 />
               </div>
 
               <Button
                 type="submit"
                 onClick={handleSubmit}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-lg shadow-md transition"
+                className="w-full bg-[#615141] text-white font-medium px-5 py-2 rounded-lg shadow-md transition"
               >
                 Submit
               </Button>

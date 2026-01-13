@@ -102,10 +102,10 @@ const OnboardBank = () => {
   return (
     <div className="p-4 space-y-4">
       {/* Header */}
-      <div className="bg-gradient-to-t from-sky-500 to-indigo-500 rounded-lg flex justify-between items-center p-4 shadow-md">
+      <div className="bg-gradient-to-t from-[#b58351] to-[#b6916d]  rounded-lg flex justify-between items-center p-4 shadow-md">
         <h4 className="font-bold text-white text-xl">Onboard Bank</h4>
         <Button
-          className="bg-white border border-sky-200 text-sky-800 font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-sky-50 hover:border-sky-300 transition-all duration-200"
+          className="bg-white border border-[#FFD6A6] text-[#b58c64] font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-sky-50 hover:border-[#b58c64] transition-all duration-200"
           onClick={handleModal}
         >
           ADD BANK
@@ -117,8 +117,8 @@ const OnboardBank = () => {
       <div className="flex gap-4">
         <Button
           className={`px-4 py-2 rounded-lg font-medium ${activeTab === "payin"
-              ? "bg-blue-100 text-blue-600 shadow-md"
-              : "bg-white text-gray-600 hover:bg-blue-50 transition"
+              ? "bg-[#fff7ef] text-[#A65D2A] shadow-md"
+              : "bg-white text-gray-600 hover:bg-[#ac7069] transition"
             }`}
           onClick={() => setActiveTab("payin")}
         >
@@ -126,8 +126,8 @@ const OnboardBank = () => {
         </Button>
         <Button
           className={`px-4 py-2 rounded-lg font-medium ${activeTab === "payout"
-              ? "bg-blue-100 text-blue-600 shadow-md"
-              : "bg-white text-gray-600 hover:bg-blue-50 transition"
+              ? "bg-[#fff7ef] text-[#A65D2A] shadow-md"
+              : "bg-white text-gray-600 hover:bg-[#ac7069] transition"
             }`}
           onClick={() => setActiveTab("payout")}
         >
@@ -150,12 +150,12 @@ const OnboardBank = () => {
             className="shadow-lg rounded-lg overflow-hidden border border-gray-200"
             rowClassName={(rowIndex) =>
               rowIndex % 2 === 0
-                ? "bg-white hover:bg-blue-50"
-                : "bg-gray-50 hover:bg-blue-50"
+                ? "bg-white hover:bg-[#ac7069]"
+                : "bg-gray-50 hover:bg-[#ac7069]"
             }
             paginationClassName="flex justify-end gap-2 mt-4"
-            previousClassName="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md shadow-sm cursor-pointer transition"
-            nextClassName="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md shadow-sm cursor-pointer transition"
+            previousClassName="bg-[#b58351] hover:bg-[#615141] text-white px-3 py-1 rounded-md shadow-sm cursor-pointer transition"
+            nextClassName="bg-[#b58351] hover:bg-[#615141] text-white px-3 py-1 rounded-md shadow-sm cursor-pointer transition"
             showPagination={true}
             showStatusFilter={true}
             showExport={false}

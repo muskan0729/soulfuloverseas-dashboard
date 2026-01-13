@@ -189,7 +189,7 @@ const Payoutrequest = () => {
           setSelectedUser(row);
           setShowModal(true);
         }}
-        className="text-white bg-blue-600 hover:bg-blue-700 px-4 py-1 rounded-lg text-sm cursor-pointer"
+        className="text-white bg-[#615141] hover:bg-[#ac7069] px-4 py-1 rounded-lg text-sm cursor-pointer"
       >
         send
       </Button>
@@ -199,23 +199,23 @@ const Payoutrequest = () => {
   return (
     <>
 
-      {/* <div className="bg-gradient-to-t from-sky-500 to-indigo-500 flex justify-between items-center mb-3 p-2.5">
+      {/* <div className="bg-gradient-to-t from-[#b58351] to-[#b6916d]  flex justify-between items-center mb-3 p-2.5">
         <h4 className="font-bold text-white text-lg py-2">Beneficiary List</h4> */}
       <div className="p-4">
         <div
-          className="bg-gradient-to-t from-sky-500 to-indigo-500 
+          className="bg-gradient-to-t from-[#b58351] to-[#b6916d]  
                flex justify-between items-center 
                rounded-lg p-4 mb-4"
         >
           <h4 className="font-bold text-white text-lg">Beneficiary List</h4>
 
-        <Button
-  type="button"
-  className="bg-white border border-sky-200 text-sky-800 font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-sky-50 hover:border-sky-300 transition-all duration-200 cursor-pointer"
-  onClick={() => setShowFormModal(true)}
->
-  + Add New Beneficiary
-</Button>
+          <Button
+            type="button"
+            className="bg-white border border-[#FFD6A6] text-[#b58c64] font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-sky-50 hover:border-sky-300 transition-all duration-200 cursor-pointer"
+            onClick={() => setShowFormModal(true)}
+          >
+            + Add New Beneficiary
+          </Button>
 
         </div>
 
@@ -244,7 +244,7 @@ const Payoutrequest = () => {
             onClick={(e) => e.stopPropagation()}
           >
             {/* ✅ Modal Header */}
-            <div className="bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 text-white font-medium rounded-t-lg px-5 py-3 flex justify-between items-center">
+            {/* <div className="bg-gradient-to-r from-[#615141] via-[#b58351] to-[#d9a441] text-white font-medium rounded-t-lg px-5 py-3 flex justify-between items-center">
               <h3 className="text-lg font-semibold">Payout to Beneficiary</h3>
               <Button
                 onClick={() => setShowModal(false)}
@@ -252,7 +252,21 @@ const Payoutrequest = () => {
               >
                 <i class="fa-solid fa-xmark fa-lg"></i>
               </Button>
-            </div>
+            </div> */}
+            <div className="bg-gradient-to-t from-[#b58351] to-[#b6916d] 
+                text-white font-medium rounded-t-lg px-5 py-3 
+                flex justify-between items-center">
+  <h3 className="text-lg font-semibold">Payout to Beneficiary</h3>
+  <Button
+    onClick={() => setShowModal(false)}
+    className="flex items-center justify-center w-8 h-8 rounded-full 
+               bg-white text-[#615141] font-bold text-lg shadow-md 
+               hover:bg-[#615141] hover:text-white transition"
+  >
+    <i className="fa-solid fa-xmark fa-lg"></i>
+  </Button>
+</div>
+
 
             {/* Beneficiary Table */}
             <div className="overflow-x-auto p-4">
@@ -281,8 +295,9 @@ const Payoutrequest = () => {
                 <tbody>
                   {selectedUser && (
                     <tr
-                      style={{ backgroundColor: "#68f3b9ff" }}
-                      className="font-medium text-white"
+
+                      className="bg-[#f4e3c1] text-[#615141] font-medium"
+
                     >
                       <td className="p-2 border">
                         {selectedUser.beneficiary_name}
@@ -328,7 +343,7 @@ const Payoutrequest = () => {
                     placeholder="Enter Amount"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                    className="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#ac7069] outline-none"
                   />
                 </div>
 
@@ -345,7 +360,7 @@ const Payoutrequest = () => {
                     id="paymentMode"
                     value={paymentMode}
                     onChange={(e) => setPaymentMode(e.target.value)}
-                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
+                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-[#ac7069] focus:border-[#ac7069] block w-full p-2.5"
                   >
                     <option>IMPS</option>
                     <option>NEFT</option>
@@ -368,8 +383,8 @@ const Payoutrequest = () => {
                   type="submit"
                   disabled={isLoading}
                   className={`${isLoading
-                    ? "bg-blue-700 cursor-not-allowed opacity-80"
-                    : "bg-blue-600 hover:bg-blue-700"
+                    ? "bg-[#ac7069] cursor-not-allowed opacity-80"
+                    : "bg-[#615141] hover:bg-[#ac7069]"
                     } text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center`}
                 >
                   {isLoading && (
@@ -409,20 +424,20 @@ const Payoutrequest = () => {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div
-              className="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 
-              font-medium rounded-t-lg text-sm px-5 py-3 flex justify-between items-center"
-            >
-              <h4 className="font-bold text-white text-lg py-2">
-                Add Beneficiary Details
-              </h4>
-              <Button
-                onClick={() => setShowFormModal(false)}
-                className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-red-500 font-bold text-lg shadow-md hover:bg-red-500 hover:text-white transition"
-              >
-                <i class="fa-solid fa-xmark fa-lg"></i>
-              </Button>
-            </div>
+            <div className="bg-gradient-to-t from-[#b58351] to-[#b6916d]
+                text-white font-medium rounded-t-lg px-5 py-3 
+                flex justify-between items-center">
+  <h4 className="font-bold text-lg">Add Beneficiary Details</h4>
+  <Button
+    onClick={() => setShowFormModal(false)}
+    className="flex items-center justify-center w-8 h-8 rounded-full 
+               bg-white text-[#615141] font-bold text-lg shadow-md 
+               hover:bg-[#615141] hover:text-white transition"
+  >
+    <i className="fa-solid fa-xmark fa-lg"></i>
+  </Button>
+</div>
+
 
             {/* Modal Body */}
             <form className="p-6" onSubmit={handleAddBeneficiary}>
@@ -434,13 +449,13 @@ const Payoutrequest = () => {
                     value={AddACcont}
                     onChange={(e) => setAddAccount(e.target.value)}
                     id="floating_first_name"
-                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-[#ac7069] peer"
                     placeholder=" "
                     required
                   />
                   <label
                     for="floating_first_name"
-                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-[#ac7069] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
                   >
                     Account No.
                   </label>
@@ -452,13 +467,13 @@ const Payoutrequest = () => {
                     value={AddBank}
                     onChange={(e) => setAddBank(e.target.value)}
                     id="floating_first_name"
-                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-[#ac7069] peer"
                     placeholder=" "
                     required
                   />
                   <label
                     for="floating_first_name"
-                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+                    class="peer-focus:font-medium absolute text-sm text-[#c0946d] duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-[#c0946d] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
                   >
                     Bank Name.
                   </label>
@@ -472,13 +487,13 @@ const Payoutrequest = () => {
                     id="floating_last_name"
                     value={AddIfsc}
                     onChange={(e) => setAddIfsc(e.target.value)}
-                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-[#ac7069] peer"
                     placeholder=" "
                     required
                   />
                   <label
                     for="floating_last_name"
-                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-[#ac7069] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
                   >
                     IFSC Code
                   </label>
@@ -490,12 +505,12 @@ const Payoutrequest = () => {
                     id="floating_last_name"
                     value={AddUpi}
                     onChange={(e) => setAddUpi(e.target.value)}
-                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-[#ac7069] peer"
                     placeholder=" "
                   />
                   <label
                     for="floating_last_name"
-                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-[#ac7069] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
                   >
                     UPI Number
                   </label>
@@ -520,12 +535,12 @@ const Payoutrequest = () => {
                     //     setbenephoneError("");
                     //   }
                     // }}
-                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-[#ac7069] peer"
                     placeholder=""
                   />
                   <label
                     for="floating_phone"
-                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-[#ac7069] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
                   >
                     Beneficiary Mobile Number
                   </label>
@@ -544,13 +559,13 @@ const Payoutrequest = () => {
                     id="floating_last_name"
                     value={AddBeneName}
                     onChange={(e) => setAddBeneName(e.target.value)}
-                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-[#ac7069] peer"
                     placeholder=" "
                     required
                   />
                   <label
                     for="floating_last_name"
-                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-[#ac7069] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
                   >
                     Beneficiary Name
                   </label>
@@ -562,13 +577,13 @@ const Payoutrequest = () => {
                     value={AddAddress}
                     onChange={(e) => setAddAddress(e.target.value)}
                     id="floating_first_name"
-                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-[#ac7069] peer"
                     placeholder=" "
                   // required
                   />
                   <label
                     for="floating_first_name"
-                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-[#ac7069] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
                   >
                     Beneficiary Address.
                   </label>
@@ -595,12 +610,12 @@ const Payoutrequest = () => {
                     setbenephoneError("");
                   }
                 }}
-                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-[#ac7069] peer"
                     placeholder=" "
                   />
                   <label
                     for="floating_phone"
-                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-[#ac7069] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
                   >
                     Beneficiary Mobile Number
                   </label>
@@ -627,12 +642,12 @@ const Payoutrequest = () => {
                         setbeneEmailError("");
                       }
                     }}
-                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-[#ac7069] peer"
                     placeholder=" "
                   />
                   <label
                     for="floating_last_name"
-                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+                    class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-[#ac7069] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
                   >
                     Beneficiary Email ID
                   </label>
@@ -648,8 +663,8 @@ const Payoutrequest = () => {
                   type="submit"
                   disabled={isLoading}
                   className={`${isLoading
-                    ? "bg-blue-700 cursor-not-allowed opacity-80"
-                    : "bg-blue-600 hover:bg-blue-700"
+                    ? "bg-[#ac7069] cursor-not-allowed opacity-80"
+                    : "bg-[#615141] hover:bg-[#ac7069]"
                     } text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center`}
                 // className="cursor-pointer text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center"
                 >
@@ -681,6 +696,6 @@ const Payoutrequest = () => {
       )}
     </>
   );
-};
+}
 
 export default Payoutrequest;

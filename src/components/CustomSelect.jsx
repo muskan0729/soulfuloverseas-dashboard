@@ -34,7 +34,7 @@ export const CustomSelect = ({
     <div ref={dropdownRef} className="relative">
       {/* Select box */}
       <div
-        className="border rounded-lg bg-white cursor-pointer border-sky-500 px-3 py-2 text-sm shadow-sm"
+        className="border border-[#FFD6A6] rounded-lg bg-white cursor-pointer px-3 py-2 text-sm shadow-sm"
         onClick={() => setIsOpen((prev) => !prev)}
       >
         {value ? value.label : <span className="text-gray-400">{placeholder}</span>}
@@ -57,7 +57,7 @@ export const CustomSelect = ({
                 <li
                   key={opt.value}
                   onClick={() => handleSelect(opt)}
-                  className="px-3 py-2 hover:bg-blue-100 cursor-pointer text-sm"
+                  className="px-3 py-2 hover:bg-[#ac7069] cursor-pointer text-sm"
                 >
                   {opt.label}
                 </li>

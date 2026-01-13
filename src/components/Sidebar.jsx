@@ -4,7 +4,7 @@ import "../css/sidebar.css";
 import Logo from "../images/apralogo.png";
 
 export const Sidebar = ({ open, setOpen }) => {
-  const role = atob(localStorage.getItem("role")); // admin / user / crypto
+  const role = atob(localStorage.getItem("role"));
   const [activeDropdown, setActiveDropdown] = useState(null);
 
   const location = useLocation();
@@ -14,14 +14,9 @@ export const Sidebar = ({ open, setOpen }) => {
     setActiveDropdown((prev) => (prev === name ? null : name));
   };
 
-  // -----------------------------------------
-  // MENU CONFIG WITH CRYPTO ROLE SUPPORT
-  // -----------------------------------------
   const menu = [
-    // DASHBOARD (visible to all)
     { label: "Dashboard", icon: "fa-chart-pie", link: "/dashboard" },
 
-    // ---------------------- ADMIN MENUS ----------------------
     ...(role === "admin"
       ? [
           {
@@ -51,8 +46,6 @@ export const Sidebar = ({ open, setOpen }) => {
             dropdown: "bank",
             items: [{ label: "Bank", link: "/onboard-bank" }],
           },
-
-          // ADMIN transaction history
           {
             label: "Transaction History",
             icon: "fa-clock-rotate-left",
@@ -60,24 +53,23 @@ export const Sidebar = ({ open, setOpen }) => {
             items: [
               { label: "UPI Statement", link: "/upi-statement" },
               { label: "Payout Statement", link: "/payout-statement" },
-             
             ],
           },
-
-          // ADMIN account statement
           {
             label: "Account Statement",
             icon: "fa-layer-group",
             dropdown: "account",
             items: [
               { label: "Topup Statement", link: "/topup-statement" },
-              { label: "Settlement Payin Statement", link: "/settlement-payin-statement" },
+              {
+                label: "Settlement Payin Statement",
+                link: "/settlement-payin-statement",
+              },
             ],
           },
         ]
       : []),
 
-    // ---------------------- USER MENUS ----------------------
     ...(role === "user"
       ? [
           {
@@ -107,7 +99,10 @@ export const Sidebar = ({ open, setOpen }) => {
             dropdown: "account",
             items: [
               { label: "Topup Statement", link: "/topup-statement" },
-              { label: "Settlement Payin Statement", link: "/settlement-payin-statement" },
+              {
+                label: "Settlement Payin Statement",
+                link: "/settlement-payin-statement",
+              },
             ],
           },
           {
@@ -118,7 +113,7 @@ export const Sidebar = ({ open, setOpen }) => {
           },
           {
             label: "API Documents",
-            icon: "fa-money-check",
+            icon: "fa-file-lines",
             dropdown: "apidoc",
             items: [
               { label: "Payin Documents", link: "/payin-doc" },
@@ -128,21 +123,17 @@ export const Sidebar = ({ open, setOpen }) => {
         ]
       : []),
 
-    // ---------------------- CRYPTO ROLE ----------------------
     ...(role === "crypto"
       ? [
           {
             label: "Transaction History",
             icon: "fa-clock-rotate-left",
             dropdown: "txn",
-            items: [
-              { label: "Crypto Statement", link: "/crypto-statement" },
-            ],
+            items: [{ label: "Crypto Statement", link: "/crypto-statement" }],
           },
         ]
       : []),
 
-    // ---------------------- COMPLAINTS (all roles) ----------------------
     {
       label: "Complaints",
       icon: "fa-comment",
@@ -155,7 +146,7 @@ export const Sidebar = ({ open, setOpen }) => {
     <>
       {/* Overlay */}
       <div
-        className={`fixed inset-0 bg-black/50 z-30 md:hidden transition-opacity duration-300 ${
+        className={`fixed inset-0 bg-black/30 z-30 md:hidden transition-opacity duration-300 ${
           open ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
         onClick={() => setOpen(false)}
@@ -163,85 +154,76 @@ export const Sidebar = ({ open, setOpen }) => {
 
       {/* Sidebar */}
       <div
-        className={`fixed top-0 left-0 h-full w-64 p-4 flex flex-col
-          bg-violet-500 bg-cover bg-no-repeat bg-center bg-blend-soft-light 
-          shadow-xl z-40 transform transition-transform duration-300 ease-in-out
-          md:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed top-0 left-0 h-full w-60 p-3 flex flex-col
+        bg-gradient-to-b from-[#ffe3bd] to-[#ffedd7]
+        backdrop-blur-sm shadow-xl border-r border-[#f0cda4]/40
+        z-40 transform transition-transform duration-300 ease-in-out
+        md:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         {/* Close button mobile */}
         <button
-          className="absolute top-4 right-4 text-2xl md:hidden"
+          className="absolute top-4 right-4 text-xl md:hidden"
           onClick={() => setOpen(false)}
         >
-          <i className="fa-solid fa-xmark text-red-600"></i>
+          <i className="fa-solid fa-xmark text-[#cc7a2b]"></i>
         </button>
 
         {/* Logo */}
-        <div className="flex-shrink-0 p-4 ml-5">
-          <div className="ml-6 rounded-full h-24 w-24 bg-white flex items-center justify-center">
-            <Link to={"/dashboard"}>
-              <img src={Logo} className="w-100" alt="Spay Logo" />
-            </Link>
-          </div>
+        <div className="flex justify-center py-4">
+          <Link to="/dashboard">
+            <div className="rounded-full h-20 w-20 bg-white shadow-md flex items-center justify-center border border-[#ffbf84]">
+              <img src={Logo} className="w-14" alt="Logo" />
+            </div>
+          </Link>
         </div>
 
         {/* MENU LIST */}
-        <ul className="space-y-2 font-medium sidebar flex-1 overflow-y-auto custom-scrollbar">
+        <ul className="space-y-8 font-medium sidebar flex-1 overflow-y-auto custom-scrollbar">
           {menu.map((item, i) => {
             const isParentActive =
               item.items?.some((sub) => sub.link === currentPath) ?? false;
 
             return (
               <li key={i}>
-                {/* SIMPLE MENU */}
                 {!item.dropdown ? (
                   <Link
                     to={item.link}
-                    className={`flex items-center w-full p-3 rounded-xl transition-all duration-300
-                      ${
-                        currentPath === item.link
-                          ? "bg-blue-600 text-white shadow-md"
-                          : "text-white hover:bg-blue-600 hover:text-white hover:shadow-md"
-                      }`}
+                    className={`flex items-center w-full p-2 rounded-lg transition-all duration-300 text-base
+              ${
+                currentPath === item.link
+                  ? "bg-[#ffb376] text-black shadow-md"
+                  : "text-[#935a2f] hover:bg-[#ffcf9d] hover:text-black"
+              }`}
                   >
-                    <i className={`fa-solid ${item.icon} mr-3`}></i>
-                    <span>{item.label}</span>
+                    <i className={`fa-solid ${item.icon} text-base mr-3`}></i>
+                    {item.label}
                   </Link>
                 ) : (
                   <>
-                    {/* DROPDOWN BUTTON */}
+                    {/* Parent */}
                     <button
-                      className={`flex items-center w-full p-3 rounded-xl transition-all duration-300
-                        ${
-                          isParentActive
-                            ? "bg-blue-600 text-white shadow-md"
-                            : "text-white hover:bg-blue-600 hover:text-white hover:shadow-md"
-                        }`}
+                      className={`flex items-center w-full p-2 rounded-lg transition-all duration-300 text-base
+                ${
+                  isParentActive
+                    ? "bg-[#ffb376] text-black shadow-md"
+                    : "text-[#935a2f] hover:bg-[#ffcf9d] hover:text-black"
+                }`}
                       onClick={() => toggleDropdown(item.dropdown)}
                     >
-                      <i className={`fa-solid ${item.icon} mr-3`}></i>
-                      <span>{item.label}</span>
-
-                      <svg
-                        className={`w-2.5 h-2.5 ml-auto transition-transform duration-300 ${
+                      <i className={`fa-solid ${item.icon} text-base mr-3`}></i>
+                      {item.label}
+                      <i
+                        className={`fa-solid fa-chevron-down text-xs ml-auto transition-transform duration-300 ${
                           activeDropdown === item.dropdown ? "rotate-180" : ""
                         }`}
-                        fill="none"
-                        viewBox="0 0 10 6"
-                      >
-                        <path
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          d="m1 1 4 4 4-4"
-                        />
-                      </svg>
+                      ></i>
                     </button>
 
-                    {/* DROPDOWN MENU */}
+                    {/* Submenu */}
                     <div
-                      className={`ml-4 mt-1 rounded-lg p-2 transition-all duration-300 ease-in-out overflow-hidden ${
+                      className={`ml-4 flex flex-col space-y-5 transition-all duration-300 overflow-hidden ${
                         activeDropdown === item.dropdown
-                          ? "max-h-40 opacity-100"
+                          ? "max-h-40 opacity-100 mt-1"
                           : "max-h-0 opacity-0"
                       }`}
                     >
@@ -251,19 +233,18 @@ export const Sidebar = ({ open, setOpen }) => {
                         return (
                           <Link key={j} to={sub.link}>
                             <div
-                              className={`flex items-center gap-2 p-2 rounded-lg transition-all duration-300
-                                ${
-                                  isActive
-                                    ? "bg-blue-600 text-white shadow-sm scale-[1.01]"
-                                    : "bg-transparent text-gray-100 hover:bg-blue-600 hover:text-white hover:shadow-sm hover:scale-[1.01]"
-                                }`}
+                              className={`flex items-center p-2 rounded-lg text-base transition-all duration-300
+                        ${
+                          isActive
+                            ? "bg-[#ffb376] text-black shadow"
+                            : "text-[#935a2f] hover:bg-[#ffe3bd] hover:text-black"
+                        }`}
                             >
                               <i
-                                className={`fa-solid fa-circle text-[6px] ${
-                                  isActive ? "text-white" : ""
+                                className={`fa-solid fa-circle text-[6px] mr-2 ${
+                                  isActive ? "text-black" : "text-[#935a2f]"
                                 }`}
                               ></i>
-
                               {sub.label}
                             </div>
                           </Link>

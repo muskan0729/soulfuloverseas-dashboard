@@ -3,47 +3,79 @@ import logo from "../images/apralogo.png";
 import paymentGatewayBg from "../images/login-background.jpg";
 import { usePost } from "../hooks/usePost";
 import { useNavigate } from "react-router-dom";
+import { useToast } from "../contexts/ToastContext";
 
 function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({ email: "", password: "" });
   const navigate = useNavigate();
+  const toast=useToast();
 
   const { execute: login, error, loading } = usePost("/login");
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const response = await login(formData);
-      console.log(response.user.role_type);
+  try {
+    const response = await login(formData);
 
-      if (response) {
-        localStorage.setItem("token", response.token);
-        localStorage.setItem("email", response.user.email);
-        localStorage.setItem("role", btoa(response.user.role_type));
-              localStorage.setItem("user", JSON.stringify(response.user));
+    if (!response || !response.user) return;
+
+    const { token, user } = response;
+
+    // Store auth data
+    localStorage.setItem("merchantId", user.id);
+    localStorage.setItem("token", token);
+    localStorage.setItem("email", user.email);
+    localStorage.setItem("role", btoa(user.role_type));
+    localStorage.setItem("user", JSON.stringify(user));
+
+    // ✅ Redirect based on role and KYC status
+    if (user.role_type === "admin") {
+      navigate("/dashboard", { replace: true });
+    } else {
+      // Regular merchant
+      if (user.kyc_status === "completed" && user.kyc === 1) {
         navigate("/dashboard", { replace: true });
+      } else if (user.kyc_status === "completed" && user.kyc === 0){
+
+        toast.error("KYC Details are yet to be verified by Admin..")
+      } else {
+         // Show toast alert
+        toast.error("Your KYC is pending ...");
+        
+        navigate("/merchant-form", { replace: true });
       }
-    } catch (err) {
-      console.log("Login failed:", err);
     }
-  };
+
+  } catch (err) {
+    console.log("Login failed:", err);
+    toast.error("Login failed. Please try again.");
+  }
+};
+
 
   return (
     <section className="bg-gray-100 min-h-screen flex items-center justify-center px-6">
-      <div
-        className="absolute inset-0 bg-no-repeat bg-center bg-cover opacity-70"
-        style={{ backgroundImage: `url(${paymentGatewayBg})` }}
-      ></div>
+      <div className="absolute inset-0">
+        {/* Background image */}
+        <div
+          className="absolute inset-0 bg-no-repeat bg-center bg-cover"
+          style={{ backgroundImage: `url(${paymentGatewayBg})` }}
+        />
+
+        {/* Strong overlay */}
+        <div className="absolute inset-0 bg-[#615141] opacity-85" />
+      </div>
+
       <div className="relative w-full max-w-md bg-white rounded-2xl shadow-lg p-8 border border-gray-200 opacity-90">
         <div className="flex justify-center mb-6">
           <img className="w-70 mr-2" src={logo} alt="logo" />
         </div>
-        <h1 className="text-xl font-bold mb-6 text-center text-blue-600">
+        <h1 className="text-xl font-bold mb-6 text-center text-[#615141]">
           Sign in to your account
         </h1>
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -55,17 +87,16 @@ function LoginForm() {
               id="email"
               value={formData.email}
               onChange={handleChange}
-              className={`block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 peer ${
-                error?.errors.email
-                  ? "border-red-500 focus:border-red-500"
-                  : "border-gray-300 focus:border-blue-600"
-              }`}
+              className={`block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 peer ${error?.errors.email
+                ? "border-red-500 focus:border-red-500"
+                : "border-gray-300 focus:border-[#615141]"
+                }`}
               placeholder=" "
               required
             />
             <label
               htmlFor="email"
-              className="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 peer-focus:text-blue-600"
+              className="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 peer-focus:text-[#ac7069]-border-[#ac7069]"
             >
               Email
             </label>
@@ -82,17 +113,16 @@ function LoginForm() {
               id="password"
               value={formData.password}
               onChange={handleChange}
-              className={`block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 peer ${
-                error?.errors.password
-                  ? "border-red-500 focus:border-red-500"
-                  : "border-gray-300 focus:border-blue-600"
-              }`}
+              className={`block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 peer ${error?.errors.password
+                ? "border-red-500 focus:border-red-500"
+                : "border-gray-300 focus:border-border-[#615141]"
+                }`}
               placeholder=" "
               required
             />
             <label
               htmlFor="password"
-              className="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 peer-focus:text-blue-600"
+              className="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 peer-focus:text-[#ac7069]"
             >
               Password
             </label>
@@ -152,9 +182,9 @@ function LoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex justify-center items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition focus:ring-4 focus:ring-blue-300 disabled:opacity-70"
+            className="w-full flex justify-center items-center gap-2 px-5 py-2.5 bg-[#615141] text-white rounded-lg font-medium transition focus:ring-4 focus:ring-[#ac7069] disabled:opacity-70"
           >
-            {loading ? (
+{loading ? (
               <span className="flex items-center gap-2">
                 <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                 Signing in...
@@ -163,6 +193,17 @@ function LoginForm() {
               "Sign in"
             )}
           </button>
+            <p className="text-center text-sm text-gray-600 mt-4">
+              Don't have an account?{" "}
+              <button
+                type="button"
+                onClick={() => navigate("/register")}
+                className="text-[#615141] font-semibold hover:text-[#ac7069] underline transition"
+              >
+                Register here
+              </button>
+            </p>
+            
         </form>
       </div>
     </section>

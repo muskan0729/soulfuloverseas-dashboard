@@ -89,36 +89,38 @@ const LoadWallet = () => {
 
   const tableDataWithActions = walletData?.map((row) => ({
     ...row,
-   action: (
-  <div className="flex items-center justify-start gap-2">
-    <Button
-      onClick={() => {
-        setSelectedUser(row);
-        setModalType("load");
-        setShowModal(true);
-      }}
-      className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-1.5 rounded-md shadow-md transition-all"
-    >
-      Load Wallet
-    </Button>
-    <Button
-      onClick={() => {
-        setSelectedUser(row);
-        setModalType("reverse");
-        setShowModal(true);
-      }}
-      className="bg-blue-400 hover:bg-blue-500 text-white text-sm font-medium px-4 py-1.5 rounded-md shadow-md transition-all"
-    >
-      Reverse Top-up
-    </Button>
-  </div>
-),}));
+    action: (
+      <div className="flex items-center justify-start gap-2">
+        <Button
+          onClick={() => {
+            setSelectedUser(row);
+            setModalType("load");
+            setShowModal(true);
+          }}
+          className="bg-[#615141] text-white text-sm font-medium px-4 py-1.5 rounded-md shadow-md transition-all"
+          
+        >
+          Load <br /> Wallet
+        </Button>
+        <Button
+          onClick={() => {
+            setSelectedUser(row);
+            setModalType("reverse");
+            setShowModal(true);
+          }}
+          className="bg-[#b58351] text-white text-sm font-medium px-4 py-1.5 rounded-md shadow-md transition-all"
+        >
+          Reverse <br /> Top-up
+        </Button>
+      </div>
+    ),
+  }));
 
   return (
     <div className="p-4 space-y-4">
       {/* Header */}
-      <div className="bg-gradient-to-t from-sky-500 to-indigo-500 rounded-lg flex justify-between items-center p-4 shadow-md">
-        <h4 className="font-bold text-white text-xl">Load Wallet</h4>
+      <div className="bg-gradient-to-t from-[#b58351] to-[#b6916d]  rounded-lg flex justify-between items-center p-4 shadow-md">
+        <h4 className="font-bold  text-white text-xl">Load Wallet</h4>
       </div>
 
       {/* Table */}
@@ -146,7 +148,7 @@ const LoadWallet = () => {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex justify-between items-center bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 text-white rounded-t-lg px-5 py-3">
+            <div className="flex justify-between items-center bg-gradient-to-r from-[#FFD6A6] to-[#FFF1E0] rounded-t-lg px-5 py-3">
               <h3 className="text-lg font-semibold">
                 {modalType === "load"
                   ? `Wallet Topup for ${selectedUser?.name}`
@@ -170,16 +172,14 @@ const LoadWallet = () => {
               }
             >
               <div>
-                <label className="block mb-1 text-sm font-medium">
-                  Amount
-                </label>
+                <label className="block mb-1 text-sm font-medium">Amount</label>
                 <input
                   name="payout_wallet"
                   type="number"
                   value={walletFormData.payout_wallet}
                   onChange={handleChange}
                   placeholder="Enter Amount"
-                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#ac7069] outline-none"
                 />
               </div>
 
@@ -191,7 +191,7 @@ const LoadWallet = () => {
                   value={walletFormData.remark}
                   onChange={handleChange}
                   placeholder="Enter Remark"
-                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#ac7069] outline-none"
                 />
               </div>
 
@@ -202,7 +202,7 @@ const LoadWallet = () => {
                     ? handleSubmitLoadWallet
                     : handleSubmitReverseTopup
                 }
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-lg shadow-md transition"
+                className="w-full bg-[#615141] hover:[#ac7069] text-white font-medium px-5 py-2 rounded-lg shadow-md transition"
               >
                 Submit
               </Button>

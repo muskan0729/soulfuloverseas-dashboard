@@ -2,88 +2,66 @@ import React from "react";
 
 const DashboardSkeleton = () => {
   return (
-    <div className="animate-pulse p-6 space-y-8">
-      {/* ========== TOP SECTION (4 CARDS + DONUT CHART) ========== */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5">
-        {/* Left cards section */}
-        <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-x-2 gap-y-2">
+    <div className="w-full flex justify-center py-8 bg-[#FFF7EF] animate-pulse">
+      <div className="w-full max-w-[1140px] px-4 lg:px-6 space-y-8">
+
+        {/* ===== CARDS SECTION ===== */}
+        <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(230px,1fr))]">
           {[...Array(4)].map((_, i) => (
             <div
               key={i}
-              className="m-5 relative bg-white border border-gray-200 rounded-lg shadow-md overflow-hidden"
+              className="h-44 rounded-xl bg-[#FFE8CC] shadow-md overflow-hidden"
             >
-              {/* Card header skeleton */}
-              <div className="flex justify-between items-center p-6 bg-gray-300 relative z-10 rounded-b-xl">
-                <div className="bg-gray-200 rounded-full p-4 h-10 w-10"></div>
-                <div className="h-5 w-40 bg-gray-200 rounded"></div>
+              {/* Header */}
+              <div className="flex items-center gap-4 px-5 py-4 bg-[#FFD6A6]">
+                <div className="h-12 w-12 rounded-full bg-gray-300" />
+                <div className="h-5 w-32 bg-gray-300 rounded" />
               </div>
 
-              {/* Decorative SVG shape placeholder */}
-              <svg
-                className="absolute bottom-0 w-full"
-                viewBox="0 0 500 50"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M0,0 C250,50 250,50 500,0 L500,50 L0,50 Z"
-                  className="fill-gray-100"
-                />
-              </svg>
-
-              {/* Card bottom section skeleton */}
-              <div className="flex justify-between items-center p-6 relative z-10">
-                <div className="h-6 bg-gray-200 rounded w-24"></div>
-                <div className="h-4 bg-gray-200 rounded w-12"></div>
+              {/* Body */}
+              <div className="flex items-center justify-center h-full">
+                <div className="h-6 w-24 bg-gray-300 rounded" />
               </div>
             </div>
           ))}
         </div>
 
-        {/* Donut Chart skeleton */}
-        <div className="flex justify-center items-center">
-          <div className="w-80 h-80 bg-gray-200 rounded-full"></div>
-        </div>
-      </div>
-
-      {/* ========== SECOND SECTION (LINE CHART + LARGE TRANSACTIONS) ========== */}
-      <div className="grid grid-cols-1 lg:grid-cols-10 gap-6 mb-5">
-        {/* Line chart */}
-        <div className="lg:col-span-7 bg-white border border-gray-200 rounded-lg shadow-md p-4">
-          <div className="h-72 bg-gray-200 rounded"></div>
+        {/* ===== TOGGLE BUTTONS ===== */}
+        <div className="flex gap-3">
+          <div className="h-10 w-28 bg-gray-300 rounded-lg" />
+          <div className="h-10 w-40 bg-gray-300 rounded-lg" />
         </div>
 
-        {/* Large Transactions box */}
-        <div className="lg:col-span-3 bg-white border border-gray-200 rounded-lg shadow-md p-4">
-          <div className="flex justify-between mb-4">
-            <div className="h-5 w-40 bg-gray-200 rounded"></div>
-            <div className="h-4 w-12 bg-gray-200 rounded"></div>
+        {/* ===== CHARTS SECTION ===== */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          {/* Left: Pie / Large Transactions */}
+          <div className="p-6 rounded-xl bg-[#FFEED9] shadow-md flex justify-center items-center">
+            <div className="h-64 w-64 bg-gray-300 rounded-full" />
           </div>
-          <div className="space-y-3">
-            {[...Array(5)].map((_, i) => (
-              <div key={i} className="flex justify-between items-center">
-                <div className="h-4 w-32 bg-gray-200 rounded"></div>
-                <div className="h-4 w-16 bg-gray-200 rounded"></div>
-              </div>
-            ))}
+
+          {/* Right: Line Chart */}
+          <div className="lg:col-span-2 p-6 rounded-xl bg-[#FFEED9] shadow-md">
+            <div className="h-72 bg-gray-300 rounded" />
           </div>
         </div>
-      </div>
 
-      {/* ========== TABLE SECTION ========== */}
-      <div className="bg-white border border-gray-200 rounded-lg shadow-md p-4">
-        <div className="h-6 w-40 bg-gray-200 rounded mb-4"></div>
-        <div className="space-y-3">
+        {/* ===== TABLE SECTION ===== */}
+        <div className="bg-[#FFEED9] rounded-xl shadow-md p-6 space-y-4">
+          <div className="h-6 w-40 bg-gray-300 rounded" />
+
           {[...Array(6)].map((_, i) => (
             <div
               key={i}
-              className="flex justify-between items-center border-b border-gray-100 pb-2"
+              className="grid grid-cols-7 gap-4 border-b border-gray-200 pb-3"
             >
-              {[...Array(5)].map((__, j) => (
-                <div key={j} className="h-4 w-24 bg-gray-200 rounded"></div>
+              {[...Array(7)].map((__, j) => (
+                <div key={j} className="h-4 bg-gray-300 rounded" />
               ))}
             </div>
           ))}
         </div>
+
       </div>
     </div>
   );

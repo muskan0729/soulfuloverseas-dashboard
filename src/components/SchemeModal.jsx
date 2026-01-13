@@ -148,7 +148,7 @@ export const SchemeModal = ({
         className="fixed top-10 left-1/2 transform -translate-x-1/2 z-50 bg-white border rounded-lg w-full max-w-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 text-white font-medium rounded-t-lg px-5 py-3 flex justify-between items-center">
+        <div className="bg-gradient-to-r from-[#FFD6A6] to-[#FFF1E0] font-medium rounded-t-lg px-5 py-3 flex justify-between items-center">
           <h3 className="text-lg font-semibold">
             {editData ? "Edit Scheme" : "Add New Scheme"}
           </h3>
@@ -177,7 +177,7 @@ export const SchemeModal = ({
           </div>
 
           {/* Tabs */}
-          <div className="border-b border-gray-200 mb-2">
+          <div className="border-b border-[#b58c64] mb-2">
             <ul className="flex flex-wrap -mb-px text-sm font-medium text-center">
               {["tab1", "tab2", "tab3", "tab4"].map((tab, idx) => {
                 const tabInfo = ["Payin", "Payout", "Rolling Amount", "GST"];
@@ -190,14 +190,14 @@ export const SchemeModal = ({
                 return (
                   <li
                     key={tab}
-                    className={`me-2 hover:text-blue-900 ${
-                      activeTab === tab ? "text-blue-500" : "text-gray-500"
+                    className={`me-2 hover:text-[#b58c64] ${
+                      activeTab === tab ? "text-[#b58c64]" : "text-gray-500"
                     }`}
                   >
                     <Button
                       type="button"
                       onClick={() => setActiveTab(tab)}
-                      className="inline-flex items-center justify-center p-4 border-b-2 border-transparent rounded-t-lg hover:border-blue-900 group"
+                      className="inline-flex items-center justify-center p-4 border-b-2 border-transparent rounded-t-lg hover:border-[#b58c64] group"
                     >
                       <i className={`fa-solid ${icons[idx]} me-2`}></i>
                       {tabInfo[idx]}
@@ -211,7 +211,7 @@ export const SchemeModal = ({
           {/* Table */}
           <div className="relative">
             <table className="text-sm text-left text-gray-500 w-full">
-              <thead className="text-md text-white uppercase bg-gradient-to-r from-blue-400 to-blue-700">
+              <thead className="text-md uppercase bg-gradient-to-r from-[#FFD6A6] to-[#FFF1E0]">
                 <tr>
                   <th className="px-6 py-3">Operator</th>
                   <th className="px-6 py-3">Type</th>
@@ -221,7 +221,7 @@ export const SchemeModal = ({
               <tbody>
                 {/* Payin */}
                 {activeTab === "tab1" && (
-                  <tr className="border-b border-gray-500">
+                  <tr className="border-b border-[#b58c64]">
                     <td className="px-6 py-4 font-medium text-gray-900">
                       Payin Commission Slab
                     </td>
@@ -252,7 +252,7 @@ export const SchemeModal = ({
                 {/* Payout */}
                 {activeTab === "tab2" && (
                   <>
-                    <tr className="border-b border-gray-500">
+                    <tr className="border-b border-[#ffddb4]">
                       <td className="px-6 py-4 font-medium text-gray-900">
                         Payout Below 700
                       </td>
@@ -291,7 +291,7 @@ export const SchemeModal = ({
                       </td>
                     </tr>
 
-                    <tr className="border-b border-gray-500 bg-blue-100">
+                    <tr className="border-b border-[#b58c64] bg-[#ffddb4]">
                       <td className="px-6 py-4 font-medium text-gray-900">
                         Payout Above 700
                       </td>
@@ -336,7 +336,7 @@ export const SchemeModal = ({
                 {activeTab === "tab3" && (
                   <>
                     {/* Rolling Payin */}
-                    <tr className="border-b border-gray-500">
+                    <tr className="border-b border-[#b58c64]">
                       <td className="px-6 py-4 font-medium text-gray-900">
                         <label className="flex items-center space-x-2 cursor-pointer">
                           <input
@@ -386,7 +386,7 @@ export const SchemeModal = ({
                     </tr>
 
                     {/* Rolling Fixed */}
-                    <tr className="border-b border-gray-500">
+                    <tr className="border-b border-[#b58c64]">
                       <td className="px-6 py-4 font-medium text-gray-900">
                         <label className="flex items-center space-x-2 cursor-pointer">
                           <input
@@ -439,7 +439,7 @@ export const SchemeModal = ({
 
                 {/* GST */}
                 {activeTab === "tab4" && (
-                  <tr className="border-b border-gray-500">
+                  <tr className="border-b border-[#b58c64]">
                     <td className="px-6 py-4 font-medium text-gray-900">
                       Goods and Service Tax
                     </td>
@@ -466,7 +466,7 @@ export const SchemeModal = ({
             <Button
               type="submit"
               disabled={creating || updating}
-              className="cursor-pointer text-white bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-lg"
+              className="cursor-pointer text-white bg-[#615141] hover:bg-[#b58c64] px-5 py-2 rounded-lg"
             >
               {editData ? "Update" : "Submit"}
             </Button>

@@ -81,7 +81,7 @@ const UpiStatement = () => {
 
         showstatus: (
           <span
-            className={`px-2 py-1 rounded-full text-sm font-medium ${
+            className={`py-1 rounded-full text-sm font-medium ${
               statusClasses[item.status] ?? "bg-gray-100 text-gray-800"
             }`}
           >

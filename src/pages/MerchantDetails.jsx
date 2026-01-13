@@ -139,7 +139,7 @@ const pieOptions = {
 
 
   return (
-   <div className="p-4">
+   <div className="p-4 bg-[#f8d0a7ff]">
       <div className="flex items-center justify-between mb-6">
 
       <h1 className="text-xl font-bold mb-4">Merchant Details</h1>
@@ -229,7 +229,7 @@ const pieOptions = {
 
       )}
    {record && (
-  <div className="bg-white p-6 rounded-xl shadow-md flex flex-col lg:flex-row gap-6">
+    <div className="bg-[#fff7ef] p-6 rounded-xl shadow-md flex flex-col lg:flex-row gap-6">
     {/* Pie Chart */}
     <div className="flex-1">
       <h3 className="text-lg font-semibold mb-4">Transaction Status Distribution</h3>

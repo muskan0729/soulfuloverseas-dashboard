@@ -6,6 +6,27 @@ import useAutoFetch from "../hooks/useAutoFetch";
 import { MONTH_NAMES } from "../constants/Constants";
 import DashboardSkeleton from "../components/DashboardSkeleton";
 
+// const statusColors = {
+//   success: "#72C27F",
+//   initiated: "#6AB7D6",
+//   pending: "#E8B679",
+//   refunded: "#B58BB2",
+//   failed: "#D96C63",
+//   other: "#8C6E63",
+// };
+
+
+const statusClasses = {
+  pending: "bg-yellow-100 text-yellow-800",
+  initiated: "bg-blue-100 text-blue-800",
+  success: "bg-green-100 text-green-800",
+  complete: "bg-green-100 text-green-800",
+  failed: "bg-red-100 text-red-800",
+  other: "bg-red-100 text-red-800",
+  refunded: "bg-gray-100 text-gray-800",
+};
+
+
 export const Dashboard = () => {
   const [role] = useState(atob(localStorage.getItem("role")) || "admin");
 
@@ -19,12 +40,36 @@ export const Dashboard = () => {
   const { data: tableData } = useAutoFetch(
     "/reportrecords-List?status=success"
   );
-  const { data: cryptotableData } = useAutoFetch(
-    "/crypto-reportrecords-list?status=success"
-  );
+
+
+  const pieChartData = useMemo(() => {
+    const raw = cardData?.transactionStatusCounts;
+    if (!raw) return {};
+
+    const totals = {};
+
+    Object.values(raw).forEach(method => {
+      Object.entries(method).forEach(([status, count]) => {
+        totals[status] = (totals[status] || 0) + Number(count);
+      });
+    });
+
+    return totals;
+  }, [cardData]);
+
+  const lineChartData = useMemo(() => {
+    console.log("cardData:", cardData);
+    const raw = cardData?.monthWiseStatusCounts;
+    if (!raw || raw.length === 0) return [];
+
+    return raw.map(item => ({
+      month: item.month_name,                // X-axis label
+      payin: Number(item.payin_count),        // Line 1
+      payout: Number(item.payout_count),      // Line 2
+    }));
+  }, [cardData]);
 
   const initialDataOfTransactions = tableData?.data;
-  const cryptoinitialDataOfTransactions = cryptotableData?.data;
 
   const processTableData = useMemo(() => {
     if (!initialDataOfTransactions) return [];
@@ -33,13 +78,6 @@ export const Dashboard = () => {
     );
   }, [initialDataOfTransactions]);
 
-  const cryptoprocessTableData = useMemo(() => {
-    if (!cryptoinitialDataOfTransactions) return [];
-    return [...cryptoinitialDataOfTransactions].sort(
-      (a, b) => new Date(b.created_at) - new Date(a.created_at)
-    );
-  }, [cryptoinitialDataOfTransactions]);
-
   const processLargeTransactionData = useMemo(() => {
     if (!initialDataOfTransactions) return [];
     return [...initialDataOfTransactions]
@@ -47,39 +85,43 @@ export const Dashboard = () => {
       .slice(0, 4);
   }, [initialDataOfTransactions]);
 
-  const cryptoprocessLargeTransactionData = useMemo(() => {
-    if (!cryptoinitialDataOfTransactions) return [];
-    return [...cryptoinitialDataOfTransactions]
-      .sort((a, b) => b.amount - a.amount)
-      .slice(0, 4);
-  }, [cryptoinitialDataOfTransactions]);
-
   useEffect(() => {
-    const tableSource =
-      role === "crypto" ? cryptoprocessTableData : processTableData;
-    const largeSource =
-      role === "crypto"
-        ? cryptoprocessLargeTransactionData
-        : processLargeTransactionData;
+    const tableSource = processTableData;
+    const largeSource = processLargeTransactionData;
+
+    const formatType = (str) => {
+      if (!str) return "";
+      return str
+        .split("_")                // Split by underscores
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize first letter
+        .join(" ");                // Join with space
+    };
 
     const formattedTableData = tableSource.map((item, index) => {
       const date = new Date(item.created_at);
-      const formattedDate = `${date.getDate()} ${
-        MONTH_NAMES[date.getMonth()]
-      } ${date.getFullYear()}`;
-      const formattedTime = date.toLocaleTimeString();
+      const formattedDate = `${date.getDate()} ${MONTH_NAMES[date.getMonth()]
+        } ${date.getFullYear()}`;
+      const formattedTime = date.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
 
       return {
         sqno: index + 1,
         txnid: item.txnid,
         name: item.user.name,
-        type: item.product,
+        type: formatType(item.product),
         amount: item.amount,
         status: (
-          <span className="px-2 py-1 rounded-full text-sm font-medium bg-[#FFEDCC] text-[#A65D2A]">
+          <span
+            className={` py-1 rounded-full text-sm font-medium ${statusClasses[item.status?.toLowerCase()] || "bg-gray-100 text-gray-800"
+              }`}
+          >
             {item.status.charAt(0).toUpperCase() + item.status.slice(1)}
           </span>
         ),
+
         time: (
           <div className="flex flex-col">
             <span className="text-sm font-medium text-[#5A3A2A]">
@@ -97,13 +139,7 @@ export const Dashboard = () => {
       amount: item.amount,
     }));
     setLargeTransactionData(formattedLargeTransactionData);
-  }, [
-    role,
-    processTableData,
-    processLargeTransactionData,
-    cryptoprocessTableData,
-    cryptoprocessLargeTransactionData,
-  ]);
+  }, [role, processTableData, processLargeTransactionData]);
 
   const transactioncolumn = [
     { header: "SQ No.", accessor: "sqno" },
@@ -154,7 +190,7 @@ export const Dashboard = () => {
         <div className="w-full flex justify-center py-8 bg-[#FFF7EF]">
           <div className="w-full max-w-[1140px] px-4 lg:px-6">
             {/* Cards */}
-            <div className="lg:col-span-2 grid grid-flow-col auto-cols-[230px] gap-4 overflow-x-auto text-sm pb-2">
+            <div className="lg:col-span-2 grid gap-4 text-sm pb-4 mb-4 grid-cols-[repeat(auto-fit,minmax(230px,1fr))]">
               {cardsToShow.map((card, i) => (
                 <div
                   key={i}
@@ -175,22 +211,10 @@ export const Dashboard = () => {
                   {/* Card Body */}
                   <div className="flex flex-1">
                     <div className="flex-1 flex flex-col items-center justify-center p-4">
-                      {/* <span className="text-[#362b21] text-sm font-medium tracking-wide">
-                        {card.values[0].label}
-                      </span> */}
                       <span className="text-lg font-bold text-[#5A3A2A]">
                         ₹ {card.values[0].value}
                       </span>
                     </div>
-                    {/* <div className="w-[2px] bg-gradient-to-b from-[#FECE9D] via-transparent to-[#FFD700]"></div> */}
-                    {/* <div className="flex-1 flex flex-col items-center justify-center p-4">
-                      <span className="text-[#FFC892] text-sm font-medium tracking-wide">
-                        {card.values[1].label}
-                      </span>
-                      <span className="text-base font-bold text-[#5A3A2A]">
-                        ₹ {card.values[1].value}
-                      </span>
-                    </div> */}
                   </div>
                 </div>
               ))}
@@ -199,22 +223,20 @@ export const Dashboard = () => {
             <div className="flex justify-start mb-4 gap-2">
               <button
                 onClick={() => setShowPie(true)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium ${
-                  showPie
-                    ? "bg-[#FFC892] text-[#5A3A2A]"
-                    : "bg-white border text-[#5A3A2A]"
-                }`}
+                className={`px-4 py-2 rounded-lg text-sm font-medium ${showPie
+                  ? "bg-[#FFC892] text-[#5A3A2A]"
+                  : "bg-white border text-[#5A3A2A]"
+                  }`}
               >
                 Pie Chart
               </button>
 
               <button
                 onClick={() => setShowPie(false)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium ${
-                  !showPie
-                    ? "bg-[#FFC892] text-[#5A3A2A]"
-                    : "bg-white border text-[#5A3A2A]"
-                }`}
+                className={`px-4 py-2 rounded-lg text-sm font-medium ${!showPie
+                  ? "bg-[#FFC892] text-[#5A3A2A]"
+                  : "bg-white border text-[#5A3A2A]"
+                  }`}
               >
                 Large Transactions
               </button>
@@ -223,13 +245,13 @@ export const Dashboard = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
               {/* LEFT SIDE → Flip between Pie Chart and Large Transactions */}
               <div className="flex justify-center items-start">
-                <div className="w-full max-w-[380px] p-6 rounded-xl bg-[#FFF7EF] shadow-md">
+                <div className="w-full h-full p-6 rounded-xl bg-[#FFF7EF] shadow-md">
                   {showPie ? (
-                    <PieChart data={cardData?.transactionStatusCounts} />
+                    <PieChart data={pieChartData} />
                   ) : (
                     <div className="p-2">
                       <h5 className="text-xl font-bold mb-5 text-[#E39E74]">
-                        {role === "crypto"
+                        {role === ""
                           ? "Crypto Large Transactions"
                           : "Large Transactions"}
                       </h5>
@@ -267,19 +289,8 @@ export const Dashboard = () => {
 
               {/* RIGHT SIDE → Line Chart always visible */}
               <div className="lg:col-span-2 p-6 rounded-xl bg-[#FFF7EF] shadow-md">
-                <LineChart
-                  data={
-                    cardData?.monthWiseStatusCounts?.length > 0
-                      ? cardData.monthWiseStatusCounts
-                      : [
-                          { month: "Jan", count: 0 },
-                          { month: "Feb", count: 0 },
-                          { month: "Mar", count: 0 },
-                          { month: "Apr", count: 0 },
-                        ]
-                  }
-                  className="h-[260px]"
-                />
+                <LineChart data={lineChartData} />
+
               </div>
             </div>
 

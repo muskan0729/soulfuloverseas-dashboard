@@ -90,8 +90,8 @@ const handleSaveWebhook = async () => {
         <button
           className={`flex items-center gap-2 px-4 py-2 font-medium transition ${
             activeTab === "apiToken"
-              ? "border-b-2 border-blue-600 text-blue-600"
-              : "text-gray-500 hover:text-blue-600"
+              ? "border-b-2 border border-[#FFD6A6] text-[#b58c64]"
+              : "text-gray-500 hover:text-[#b58c64]"
           }`}
           onClick={() => setActiveTab("apiToken")}
         >
@@ -101,8 +101,8 @@ const handleSaveWebhook = async () => {
         <button
           className={`flex items-center gap-2 px-4 py-2 font-medium transition ${
             activeTab === "webhookConfig"
-              ? "border-b-2 border-blue-600 text-blue-600"
-              : "text-gray-500 hover:text-blue-600"
+              ? "border-b-2 border border-[#FFD6A6] text-[#b58c64]"
+              : "text-gray-500 hover:text-[#b58c64]"
           }`}
           onClick={() => setActiveTab("webhookConfig")}
         >
@@ -124,8 +124,8 @@ const handleSaveWebhook = async () => {
                 type="button"
                 className={`${
                   isLoading
-                    ? "bg-blue-700 cursor-not-allowed opacity-80"
-                    : "bg-[#615141] hover:bg-blue-700"
+                    ? "bg-border border-[#FFD6A6] cursor-not-allowed opacity-80"
+                    : "bg-[#615141] hover:bg-[#ac7069]"
                 } text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center`}
               >
                 {isLoading && (
@@ -236,7 +236,7 @@ const handleSaveWebhook = async () => {
 
             <button 
             onClick={handleSaveWebhook}
-            className="mt-6 w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">
+            className="mt-6 w-full bg-[#b58c64] text-white py-2 rounded-lg hover:bg-[#b58c64]">
               💾 Save Webhook Settings
             </button>
           </div>

@@ -126,7 +126,7 @@ export const ViewComplain = () => {
     ...row,
     status: (
       <select
-        className="p-2.5 mb-4 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50"
+      className="p-2 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50"
         value={row.status}
         onChange={(e) => {
           const newStatus = e.target.value;
@@ -242,32 +242,8 @@ export const ViewComplain = () => {
 
   return (
     <>
-      {/* <div className="bg-gradient-to-t from-[#b58351] to-[#b6916d]  flex justify-between items-center mb-3 p-2.5">
-        <h4 className="font-bold text-white text-lg py-2">View Complain</h4>
-        <Button
-          type="button"
-          className="cursor-pointer"
-          variant="AddNewBtn"
-          onClick={() => {
-            setEditData(null);
-            setShowModal(true);
-          }}
-        >
-          Raise Complain
-        </Button>
-      </div>
-      <Table
-        columns={complainColumns}
-        data={complainsWithModifications}
-        showStatusFilter={false}
-      /> */}
 
-      {/* <div className="w-full flex justify-center py-8">
-      <div className="w-full max-w-[1140px] px-4 lg:px-6 space-y-6">
-
-        return (
-  
-    {/* Outer container with padding */}
+      {/* Outer container with padding */}
 
       <div className="w-full flex justify-center py-8">
         <div className="w-full max-w-[1140px] px-4 lg:px-6 space-y-6">
@@ -280,12 +256,13 @@ export const ViewComplain = () => {
                 setEditData(null);
                 setShowModal(true);
               }}
-              className="bg-white border border-sky-200 text-sky-800 font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-sky-50 hover:border-sky-300 transition-all duration-200"
+              className="bg-white border border-[#FFD6A6] text-[#b58c64] font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-sky-50 hover:border-[#b58c64] transition-all duration-200"
             >
               Raise Complain
             </Button>
           </div>
 
+          <div className="w-full overflow-x-auto">
           <Table
             columns={complainColumns}
             data={complainsWithModifications}
@@ -293,34 +270,47 @@ export const ViewComplain = () => {
             endPoint="/delete-ticket"
             setData={setTicketData}
           />
+          </div>
         </div>
       </div>
 
       {/* -------- MODALS -------- */}
       {showModal && (
         <div
-          className="fixed inset-0 flex items-center justify-center bg-red/300 backdrop-blur-sm z-50"
+          className="fixed inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm z-50 p-2"
           onClick={() => setShowModal(false)}
         >
           <div
-            className="bg-white border rounded-lg shadow-lg max-w-3xl w-full mx-2 p-6 transform transition-all scale-100"
+            className="bg-white border rounded-lg shadow-lg  max-w-3xl w-full sm:mx-4 mx-2
+ overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div
-              className="text-white bg-gradient-to-t from-[#b58351] to-[#b6916d] 
-            font-medium rounded-t-lg text-sm px-5 py-3 flex justify-between items-center"
-            >
-              <h4 className="font-bold text-white text-lg py-2">
+            {/* HEADER: full width */}
+            <div className="flex justify-between items-center bg-gradient-to-t from-[#b58351] to-[#b6916d] rounded-t-lg px-4 py-3">
+              <h4 className="text-white font-bold text-lg">
                 {editData ? "Edit Complaint" : "Register Complaint"}
               </h4>
               <Button
                 onClick={() => setShowModal(false)}
-                className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-red-500 font-bold text-lg shadow-md hover:bg-red-500 hover:text-white transition"
+                className="flex-shrink-0 w-8 h-8 rounded-full bg-white text-red-500 font-bold shadow-md hover:bg-red-500 hover:text-white transition"
               >
                 <i className="fa-solid fa-xmark fa-lg"></i>
               </Button>
             </div>
 
+            {/* CONTENT: add padding here */}
+            {/* HEADER */}
+            {/* <div className="flex flex-wrap justify-between items-center bg-gradient-to-t from-[#b58351] to-[#b6916d] rounded-t-lg px-4 py-3">
+              <h4 className="text-white font-bold text-lg">
+                {editData ? "Edit Complaint" : "Register Complaint"}
+              </h4>
+              <Button
+                onClick={() => setShowModal(false)}
+                className="flex-shrink-0 w-8 h-8 rounded-full bg-white text-red-500 font-bold shadow-md hover:bg-red-500 hover:text-white transition"
+              >
+                <i className="fa-solid fa-xmark fa-lg"></i>
+              </Button>
+            </div> */}
             <form className="p-6" onSubmit={handleSubmit}>
               <div className="grid md:grid-cols-1 gap-6 px-4">
                 {/* User Id */}
@@ -331,9 +321,8 @@ export const ViewComplain = () => {
                     value={ticketFormData.user_id}
                     onChange={handleChange}
                     placeholder="User Id"
-                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${
-                      errors?.user_id ? "border-red-500" : "border-gray-300"
-                    }`}
+                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${errors?.user_id ? "border-red-500" : "border-gray-300"
+                      }`}
                     required
                   />
                 </div>
@@ -346,9 +335,8 @@ export const ViewComplain = () => {
                     value={ticketFormData.subject}
                     onChange={handleChange}
                     placeholder="Subject"
-                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${
-                      errors?.subject ? "border-red-500" : "border-gray-300"
-                    }`}
+                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${errors?.subject ? "border-red-500" : "border-gray-300"
+                      }`}
                     required
                   />
                 </div>
@@ -360,9 +348,8 @@ export const ViewComplain = () => {
                     value={ticketFormData.description}
                     onChange={handleChange}
                     placeholder="Description"
-                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${
-                      errors?.description ? "border-red-500" : "border-gray-300"
-                    }`}
+                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${errors?.description ? "border-red-500" : "border-gray-300"
+                      }`}
                     rows={4}
                     required
                   />
@@ -374,41 +361,33 @@ export const ViewComplain = () => {
                     type="file"
                     name="attachment"
                     onChange={handleChange}
-                    className={`block px-2.5 pb-2.5 pt-2 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${
-                      errors?.attachment ? "border-red-500" : "border-gray-300"
-                    }`}
+                    className={`block px-2.5 pb-2.5 pt-2 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${errors?.attachment ? "border-red-500" : "border-gray-300"
+                      }`}
                   />
                 </div>
 
                 {/* Assigned To */}
-                <div className="relative z-0 w-full mb-5 group">
+                {/* <div className="relative z-0 w-full mb-5 group">
                   <input
                     type="text"
                     name="assigned_to"
                     value={ticketFormData.assigned_to}
                     onChange={handleChange}
                     placeholder="Assigned To"
-                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${
-                      errors?.assigned_to ? "border-red-500" : "border-gray-300"
-                    }`}
+                    className={`block px-2.5 pb-2.5 pt-4 w-full text-sm text-gray-900 bg-transparent rounded-lg border ${errors?.assigned_to ? "border-red-500" : "border-gray-300"
+                      }`}
                     required
                   />
-                </div>
+                </div> */}
               </div>
 
               <div className="flex justify-center mt-6">
                 <Button
                   type="submit"
                   disabled={creating || updating}
-                  className="cursor-pointer text-white bg-gradient-to-t from-[#b58351] to-[#b6916d] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center"
+                  className="w-full sm:w-auto text-white bg-gradient-to-t from-[#b58351] to-[#b6916d] px-5 py-2.5 rounded-lg"
                 >
-                  {editData
-                    ? updating
-                      ? "Updating..."
-                      : "Update"
-                    : creating
-                    ? "Submitting..."
-                    : "Submit"}
+                  {editData ? updating ? "Updating..." : "Update" : creating ? "Submitting..." : "Submit"}
                 </Button>
               </div>
             </form>
@@ -417,45 +396,46 @@ export const ViewComplain = () => {
       )}
       {showViewMessageModal && (
         <div
-          className="fixed inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm z-50 overflow-y-scroll"
+          className="fixed inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm z-50 overflow-y-auto max-h-[90vh]"
           onClick={() => setShowViewMessageModal(false)}
         >
           <div
-            className="bg-white border rounded-lg shadow-lg max-w-3xl w-full mx-2 p-6 transform transition-all scale-100"
+            className="bg-white border rounded-lg shadow-lg max-w-3xl w-full sm:mx-4 mx-2
+ p-6 transform transition-all scale-100"
             onClick={(e) => e.stopPropagation()}
           >
-            <div
-              className="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 
-              font-medium rounded-t-lg text-sm px-5 py-3 flex justify-between items-center"
+            <div className="text-white bg-gradient-to-r from-[#b58351] to-[#b6916d]
+  font-medium rounded-t-lg text-sm px-5 py-3 flex justify-between items-center"
             >
               <h4 className="font-bold text-white text-lg py-2">
                 View Message
               </h4>
+
               <Button
                 onClick={() => setShowViewMessageModal(false)}
                 className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-red-500 font-bold text-lg shadow-md hover:bg-red-500 hover:text-white transition"
               >
-                <i class="fa-solid fa-xmark fa-lg"></i>
+                <i className="fa-solid fa-xmark fa-lg"></i>
               </Button>
             </div>
 
-            <div class="flex justify-end mt-3">
-              <div class="block relative max-w-xs bg-[#b58351] text-white p-3 px-4 rounded-2xl rounded-br-none shadow-md">
-                <p class="text-lg leading-relaxed">Chat 1</p>
-                <p class="text-xs leading-relaxed text-gray-200">
+            <div className="flex justify-end mt-3">
+              <div className="block relative max-w-[85%] sm:max-w-xs bg-[#b58351] text-white p-3 px-4 rounded-2xl rounded-br-none shadow-md">
+                <p className="text-lg leading-relaxed">Chat 1</p>
+                <p className="text-xs leading-relaxed text-gray-200">
                   {new Date().toLocaleString()}
                 </p>
-                <span class="absolute right-[-3px] bottom-0 w-2 h-2 bg-[#b58351] rotate-45 rounded-sm"></span>
+                <span className="absolute right-[-3px] bottom-0 w-2 h-2 bg-[#b58351] rotate-45 rounded-sm"></span>
               </div>
             </div>
 
-            <div class="flex justify-end mt-3">
-              <div class="block relative max-w-xs bg-[#b58351] text-white p-3 px-4 rounded-2xl rounded-br-none shadow-md">
-                <p class="text-lg leading-relaxed">Chat 2</p>
-                <p class="text-xs leading-relaxed text-gray-200">
+            <div className="flex justify-end mt-3">
+              <div className="block relative max-w-[85%] sm:max-w-xs bg-[#b58351] text-white p-3 px-4 rounded-2xl rounded-br-none shadow-md">
+                <p className="text-lg leading-relaxed">Chat 2</p>
+                <p className="text-xs leading-relaxed text-gray-200">
                   {new Date().toLocaleString()}
                 </p>
-                <span class="absolute right-[-3px] bottom-0 w-2 h-2 bg-[#b58351] rotate-45 rounded-sm"></span>
+                <span className="absolute right-[-3px] bottom-0 w-2 h-2 bg-[#b58351] rotate-45 rounded-sm"></span>
               </div>
             </div>
           </div>
@@ -468,11 +448,13 @@ export const ViewComplain = () => {
           onClick={() => setShowImageModal(false)}
         >
           <div
-            className="bg-white border rounded-lg shadow-lg max-w-3xl w-full mx-2 p-6 transform transition-all scale-100"
+            className="bg-white border rounded-lg shadow-lg max-w-3xl w-full sm:mx-4 mx-2
+ p-6 transform transition-all scale-100"
             onClick={(e) => e.stopPropagation()}
           >
             <div
-              className="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 
+              className="text-white bg-gradient-to-r from-[#b58351] to-[#b6916d]
+ 
               font-medium rounded-t-lg text-sm px-5 py-3 flex justify-between items-center"
             >
               <h4 className="font-bold text-white text-lg py-2">
@@ -482,7 +464,7 @@ export const ViewComplain = () => {
                 onClick={() => setShowImageModal(false)}
                 className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-red-500 font-bold text-lg shadow-md hover:bg-red-500 hover:text-white transition"
               >
-                <i class="fa-solid fa-xmark fa-lg"></i>
+                <i className="fa-solid fa-xmark fa-lg"></i>
               </Button>
             </div>
 

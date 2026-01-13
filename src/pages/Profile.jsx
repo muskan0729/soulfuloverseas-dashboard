@@ -6,6 +6,7 @@ import { usePost } from "../hooks/usePost";
 import { useToast } from "../contexts/ToastContext";
 import ProfileSkeleton from "../components/ProfileSkeleton";
 
+
 export const Profile = () => {
   const role = atob(localStorage.getItem("role"));
   const toast = useToast();
@@ -122,14 +123,14 @@ export const Profile = () => {
   };
 
   return (
-    <div className="md:flex">
+    <div className="md:flex bg-[#fff7ef]">
       <ul className="flex-column space-y space-y-4 text-sm font-medium text-gray-500 md:me-4 mb-4 md:mb-0">
         <li>
           <a
             onClick={() => setActiveTab("profile")}
             className={`inline-flex items-center px-4 py-3 rounded-lg w-full cursor-pointer ${
               activeTab === "profile"
-                ? "active text-white bg-blue-900"
+                ? "active text-white bg-[#b68b60]"
                 : "text-gray-500 hover:text-gray-900 bg-gray-50 hover:bg-gray-100"
             }`}
             aria-current="page"
@@ -143,7 +144,7 @@ export const Profile = () => {
             onClick={() => setActiveTab("director")}
             className={`inline-flex items-center px-4 py-3 rounded-lg w-full cursor-pointer ${
               activeTab === "director"
-                ? "active text-white bg-blue-900"
+                ? "active text-white bg-[#b68b60]"
                 : "text-gray-500 hover:text-gray-900 bg-gray-50 hover:bg-gray-100"
             }`}
           >
@@ -156,7 +157,7 @@ export const Profile = () => {
             onClick={() => setActiveTab("company")}
             className={`inline-flex items-center px-4 py-3 rounded-lg w-full cursor-pointer ${
               activeTab === "company"
-                ? "active text-white bg-blue-900"
+                ? "active text-white bg-[#b68b60]"
                 : "text-gray-500 hover:text-gray-900 bg-gray-50 hover:bg-gray-100"
             }`}
           >
@@ -169,7 +170,7 @@ export const Profile = () => {
             onClick={() => setActiveTab("account")}
             className={`inline-flex items-center px-4 py-3 rounded-lg w-full cursor-pointer ${
               activeTab === "account"
-                ? "active text-white bg-blue-900"
+                ? "active text-white bg-[#b68b60]"
                 : "text-gray-500 hover:text-gray-900 bg-gray-50 hover:bg-gray-100"
             }`}
           >
@@ -182,7 +183,7 @@ export const Profile = () => {
             onClick={() => setActiveTab("password")}
             className={`inline-flex items-center px-4 py-3 rounded-lg w-full cursor-pointer ${
               activeTab === "password"
-                ? "active text-white bg-blue-900"
+                ? "active text-white bg-[#b68b60]"
                 : "text-gray-500 hover:text-gray-900 bg-gray-50 hover:bg-gray-100"
             }`}
           >
@@ -197,7 +198,7 @@ export const Profile = () => {
       ) : (
         <>
           {activeTab === "profile" && (
-            <div className="p-6 bg-gray-50 text-medium text-gray-500 rounded-lg w-full">
+            <div className="p-6 bg-[#fff7ef] text-medium text-gray-500 rounded-lg w-full">
               <h3 className="text-lg font-bold text-gray-900 mb-2">
                 Profile Info
               </h3>
@@ -220,8 +221,8 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_name"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                        role !== "admin" ? "bg-gray-100" : "bg-white"
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                        role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                       }`}
                     >
                       Name
@@ -244,8 +245,8 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_name"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                        role !== "admin" ? "bg-gray-100" : "bg-white"
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                        role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                       }`}
                     >
                       Email
@@ -268,8 +269,8 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_mobile_no"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                        role !== "admin" ? "bg-gray-100" : "bg-white"
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                        role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                       }`}
                     >
                       Phone Number
@@ -292,8 +293,8 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_address"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                        role !== "admin" ? "bg-gray-100" : "bg-white"
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                        role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                       }`}
                     >
                       Address
@@ -316,8 +317,8 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_city"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                        role !== "admin" ? "bg-gray-100" : "bg-white"
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                        role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                       }`}
                     >
                       City
@@ -340,8 +341,8 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_district"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                        role !== "admin" ? "bg-gray-100" : "bg-white"
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                        role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                       }`}
                     >
                       District
@@ -364,8 +365,8 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_state"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                        role !== "admin" ? "bg-gray-100" : "bg-white"
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                        role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                       }`}
                     >
                       State
@@ -388,8 +389,8 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_pin"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                        role !== "admin" ? "bg-gray-100" : "bg-white"
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                        role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                       }`}
                     >
                       Pin Code
@@ -401,7 +402,7 @@ export const Profile = () => {
                 <Button
                   type="submit"
                   onClick={handleUpdate}
-                  className={`px-5 py-2 rounded-lg cursor-pointer text-white bg-[#615141] hover:bg-blue-700`}
+                  className={`px-5 py-2 rounded-lg cursor-pointer text-white bg-[#615141] hover:bg-[#b68b60]`}
                 >
                   {profileLoading ? "Updating..." : "Update"}
                 </Button>
@@ -439,8 +440,8 @@ export const Profile = () => {
                       />
                       <label
                         htmlFor="floating_outlined_director_name"
-                        className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                          role !== "admin" ? "bg-gray-100" : "bg-white"
+                        className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                          role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                         }`}
                       >
                         Director Name
@@ -465,8 +466,8 @@ export const Profile = () => {
                       />
                       <label
                         htmlFor="floating_outlined_director_pan"
-                        className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                          role !== "admin" ? "bg-gray-100" : "bg-white"
+                        className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                          role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                         }`}
                       >
                         Director Pan Number
@@ -491,8 +492,8 @@ export const Profile = () => {
                       />
                       <label
                         htmlFor="floating_outlined_director_aadhar"
-                        className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                          role !== "admin" ? "bg-gray-100" : "bg-white"
+                        className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                          role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                         }`}
                       >
                         Director Aadhar Number
@@ -520,8 +521,8 @@ export const Profile = () => {
                       />
                       <label
                         htmlFor="floating_outlined_director_gender"
-                        className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                          role !== "admin" ? "bg-gray-100" : "bg-white"
+                        className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                          role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                         }`}
                       >
                         Director Gender
@@ -550,8 +551,8 @@ export const Profile = () => {
                       />
                       <label
                         htmlFor="floating_outlined_director_dob"
-                        className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                          role !== "admin" ? "bg-gray-100" : "bg-white"
+                        className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                          role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                         }`}
                       >
                         Director DOB
@@ -564,7 +565,7 @@ export const Profile = () => {
                 <Button
                   type="submit"
                   onClick={handleUpdate}
-                  className={`px-5 py-2 rounded-lg cursor-pointer text-white bg-[#615141] hover:bg-blue-700`}
+                  className={`px-5 py-2 rounded-lg cursor-pointer text-white bg-[#615141] hover:bg-[#b68b60]`}
                 >
                   {profileLoading ? "Updating..." : "Update"}
                 </Button>
@@ -593,8 +594,8 @@ export const Profile = () => {
                   />
                   <label
                     htmlFor="floating_outlined_company_pan_no"
-                    className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                      role !== "admin" ? "bg-gray-100" : "bg-white"
+                    className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                      role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                     }`}
                   >
                     Company Pan Number
@@ -615,8 +616,8 @@ export const Profile = () => {
                   />
                   <label
                     htmlFor="floating_outlined_company_gst_no"
-                    className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                      role !== "admin" ? "bg-gray-100" : "bg-white"
+                    className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                      role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                     }`}
                   >
                     Company GST Number
@@ -637,8 +638,8 @@ export const Profile = () => {
                   />
                   <label
                     htmlFor="floating_outlined_cin_llpin"
-                    className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                      role !== "admin" ? "bg-gray-100" : "bg-white"
+                    className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                      role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                     }`}
                   >
                     CIN Number
@@ -659,8 +660,8 @@ export const Profile = () => {
                   />
                   <label
                     htmlFor="floating_outlined_date_of_incorporation"
-                    className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                      role !== "admin" ? "bg-gray-100" : "bg-white"
+                    className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                      role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                     }`}
                   >
                     Date Of Incorporation
@@ -681,8 +682,8 @@ export const Profile = () => {
                   />
                   <label
                     htmlFor="floating_outlined_website_url"
-                    className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
-                      role !== "admin" ? "bg-gray-100" : "bg-white"
+                    className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 ${
+                      role !== "admin" ? "bg-gray-100" : "bg-[#fff7ef]"
                     }`}
                   >
                     Website Url
@@ -693,7 +694,7 @@ export const Profile = () => {
                 <Button
                   type="submit"
                   onClick={handleUpdate}
-                  className={`px-5 py-2 rounded-lg cursor-pointer text-white bg-[#615141] hover:bg-blue-700`}
+                  className={`px-5 py-2 rounded-lg cursor-pointer text-white bg-[#615141] hover:bg-[#b68b60]`}
                 >
                   {profileLoading ? "Updating..." : "Update"}
                 </Button>
@@ -720,7 +721,7 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_account_holder_name"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 bg-white`}
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 bg-[#fff7ef]`}
                     >
                       Account Holder Name
                     </label>
@@ -737,7 +738,7 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_bank_account_no"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 bg-white`}
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 bg-[#fff7ef]`}
                     >
                       Bank Account Number
                     </label>
@@ -754,7 +755,7 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_ifsc_code"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 bg-white`}
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 bg-[#fff7ef]`}
                     >
                       IFSC Code
                     </label>
@@ -763,7 +764,7 @@ export const Profile = () => {
                 <Button
                   type="submit"
                   onClick={handleUpdate}
-                  className="cursor-pointer text-white bg-[#615141] hover:bg-blue-700 px-5 py-2 rounded-lg"
+                  className="cursor-pointer text-white bg-[#615141] hover:bg-[#b68b60] px-5 py-2 rounded-lg"
                 >
                   {profileLoading ? "Updating..." : "Update"}
                 </Button>
@@ -795,7 +796,7 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_old_password"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 bg-white`}
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 bg-[#fff7ef]`}
                     >
                       Old Password
                     </label>
@@ -817,7 +818,7 @@ export const Profile = () => {
                     />
                     <label
                       htmlFor="floating_outlined_new_password"
-                      className={`absolute text-sm duration-300 text-blue-600 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-blue-600 peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 bg-white`}
+                      className={`absolute text-sm duration-300 text-[#b68b60] transform -translate-y-4 scale-75 top-2 z-10 origin-[0] px-2 peer-focus:text-[#b68b60] peer-focus:px-2 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1 bg-[#fff7ef]`}
                     >
                       New Password
                     </label>
@@ -825,7 +826,7 @@ export const Profile = () => {
                 </div>
                 <Button
                   type="submit"
-                  className="cursor-pointer text-white bg-[#615141] hover:bg-blue-700 px-5 py-2 rounded-lg"
+                  className="cursor-pointer text-white bg-[#615141] hover:bg-[#b68b60] px-5 py-2 rounded-lg"
                 >
                   {passwordLoading ? "Changing" : "Change"}
                 </Button>

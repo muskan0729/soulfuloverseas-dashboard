@@ -12,6 +12,13 @@ const Acc_topup_settlement = () => {
     "/reportrecords-List?product[]=topup_payout&product[]=take_back_from_wallet"
   );
 
+  const formatType = (str) => {
+    if (!str) return "";
+    return str
+      .split("_")                // Split by underscores
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize first letter
+      .join(" ");                // Join with space
+  };
 
   useEffect(() => {
     const statusClasses = {
@@ -29,7 +36,7 @@ const Acc_topup_settlement = () => {
         sqno: index + 1,
         id: item.id,
         user_id: item.user_id,
-        product_type: item.product ?? "N/A",
+        product_type: formatType(item.product) ?? "N/A",
         merchant_details: item.user.name ?? "N/A",
         txnid: item.txnid,
         date:
@@ -47,7 +54,7 @@ const Acc_topup_settlement = () => {
         payout_opening_balance: item.payout_opening_balance ?? "0.0",
         showstatus: (
           <span
-            className={`px-2 py-1 rounded-full text-sm font-medium ${statusClasses[item.status] ?? "bg-gray-100 text-gray-800"
+            className={`py-1 rounded-full text-sm font-medium ${statusClasses[item.status] ?? "bg-gray-100 text-gray-800"
               }`}
           >
             {item?.status

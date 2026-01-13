@@ -98,8 +98,9 @@ const LoadWallet = () => {
             setShowModal(true);
           }}
           className="bg-[#615141] text-white text-sm font-medium px-4 py-1.5 rounded-md shadow-md transition-all"
+          
         >
-          Load Wallet
+          Load <br /> Wallet
         </Button>
         <Button
           onClick={() => {
@@ -109,7 +110,7 @@ const LoadWallet = () => {
           }}
           className="bg-[#b58351] text-white text-sm font-medium px-4 py-1.5 rounded-md shadow-md transition-all"
         >
-          Reverse Top-up
+          Reverse <br /> Top-up
         </Button>
       </div>
     ),
@@ -118,8 +119,8 @@ const LoadWallet = () => {
   return (
     <div className="p-4 space-y-4">
       {/* Header */}
-      <div className="bg-gradient-to-t from-[#FFD6A6] to-[#FFF1E0]  rounded-lg flex justify-between items-center p-4 shadow-md">
-        <h4 className="font-bold text-xl">Load Wallet</h4>
+      <div className="bg-gradient-to-t from-[#b58351] to-[#b6916d]  rounded-lg flex justify-between items-center p-4 shadow-md">
+        <h4 className="font-bold  text-white text-xl">Load Wallet</h4>
       </div>
 
       {/* Table */}
@@ -178,7 +179,7 @@ const LoadWallet = () => {
                   value={walletFormData.payout_wallet}
                   onChange={handleChange}
                   placeholder="Enter Amount"
-                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#ac7069] outline-none"
                 />
               </div>
 
@@ -190,7 +191,7 @@ const LoadWallet = () => {
                   value={walletFormData.remark}
                   onChange={handleChange}
                   placeholder="Enter Remark"
-                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#ac7069] outline-none"
                 />
               </div>
 
@@ -201,7 +202,7 @@ const LoadWallet = () => {
                     ? handleSubmitLoadWallet
                     : handleSubmitReverseTopup
                 }
-                className="w-full bg-[#615141] hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-lg shadow-md transition"
+                className="w-full bg-[#615141] hover:[#ac7069] text-white font-medium px-5 py-2 rounded-lg shadow-md transition"
               >
                 Submit
               </Button>

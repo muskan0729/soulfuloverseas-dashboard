@@ -143,7 +143,7 @@ const PayinSettlement = () => {
                   value={payinFormData.payin_wallet}
                   onChange={handleChange}
                   placeholder="Enter Amount"
-                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#ac7069] outline-none"
                 />
               </div>
 
@@ -155,7 +155,7 @@ const PayinSettlement = () => {
                   value={payinFormData.remark}
                   onChange={handleChange}
                   placeholder="Enter Remark"
-                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+                  className="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#ac7069] outline-none"
                 />
               </div>
 

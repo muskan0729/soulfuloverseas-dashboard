@@ -13,6 +13,14 @@ const Acc_upi_setlement = () => {
   );
 
 
+  const formatType = (str) => {
+    if (!str) return "";
+    return str
+      .split("_")                // Split by underscores
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize first letter
+      .join(" ");                // Join with space
+  };
+
   useEffect(() => {
     const statusClasses = {
       pending: "bg-yellow-100 text-yellow-800",
@@ -29,7 +37,7 @@ const Acc_upi_setlement = () => {
     sqno: index + 1,
     id: item.id,
     user_id: item.user_id,
-    product_type: item.product ?? "N/A",
+    product_type: formatType(item.product) ?? "N/A",
     merchant_details: item.user.name ?? "N/A",
     txnid: item.txnid ?? "N/A",
     amount: item.amount ?? "N/A",
@@ -48,7 +56,7 @@ const Acc_upi_setlement = () => {
     status: item.status,
     showstatus: (
       <span
-        className={`px-2 py-1 rounded-full text-sm font-medium ${
+        className={`py-1 rounded-full text-sm font-medium ${
           statusClasses[item.status] ?? "bg-gray-100 text-gray-800"
         }`}
       >

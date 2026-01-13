@@ -5,12 +5,12 @@ export const Stepper = ({ currentStep }) => {
     <ol class="items-center w-full space-y-4 sm:flex sm:space-x-8 sm:space-y-0 rtl:space-x-reverse justify-evenly mb-5">
       <li
         className={`flex items-center space-x-2.5 rtl:space-x-reverse ${
-          currentStep === 1 ? "text-blue-600" : "text-gray-500"
+          currentStep === 1 ? "text-[#ac7069]" : "text-gray-500"
         }`}
       >
         <span
           className={`flex items-center justify-center w-8 h-8 border rounded-full shrink-0 ${
-            currentStep === 1 ? "border-blue-600" : "border-gray-500"
+            currentStep === 1 ? "border-[#ac7069]" : "border-gray-500"
           }`}
         >
           1
@@ -21,12 +21,12 @@ export const Stepper = ({ currentStep }) => {
       </li>
       <li
         className={`flex items-center space-x-2.5 rtl:space-x-reverse ${
-          currentStep === 2 ? "text-blue-600" : "text-gray-500"
+          currentStep === 2 ? "text-[#ac7069]" : "text-gray-500"
         }`}
       >
         <span
           className={`flex items-center justify-center w-8 h-8 border rounded-full shrink-0 ${
-            currentStep === 2 ? "border-blue-600" : "border-gray-500"
+            currentStep === 2 ? "border-[#ac7069]" : "border-gray-500"
           }`}
         >
           2
@@ -37,12 +37,12 @@ export const Stepper = ({ currentStep }) => {
       </li>
       <li
         className={`flex items-center space-x-2.5 rtl:space-x-reverse ${
-          currentStep === 3 ? "text-blue-600" : "text-gray-500"
+          currentStep === 3 ? "text-[#ac7069]" : "text-gray-500"
         }`}
       >
         <span
           className={`flex items-center justify-center w-8 h-8 border rounded-full shrink-0 ${
-            currentStep === 3 ? "border-blue-600" : "border-gray-500"
+            currentStep === 3 ? "border-[#ac7069]" : "border-gray-500"
           }`}
         >
           3
@@ -53,12 +53,12 @@ export const Stepper = ({ currentStep }) => {
       </li>
       <li
         className={`flex items-center space-x-2.5 rtl:space-x-reverse ${
-          currentStep === 4 ? "text-blue-600" : "text-gray-500"
+          currentStep === 4 ? "text-[#ac7069]" : "text-gray-500"
         }`}
       >
         <span
           className={`flex items-center justify-center w-8 h-8 border rounded-full shrink-0 ${
-            currentStep === 4 ? "border-blue-600" : "border-gray-500"
+            currentStep === 4 ? "border-[#ac7069]" : "border-gray-500"
           }`}
         >
           4

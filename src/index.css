@@ -83,3 +83,34 @@
 .animate-slide-down {
   animation: slideDown 4s ease forwards;
 }
+
+
+.animate-shake {
+  animation: shake 0.3s;
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+/* Smooth floating label animation */
+@keyframes floatUp {
+    from {
+        transform: translateY(0) scale(1);
+    }
+    to {
+        transform: translateY(-100%) scale(0.85);
+    }
+}
+
+/* Apply to your floating labels */
+input:focus + label,
+input:not(:placeholder-shown) + label,
+select:focus + label,
+select:not(:placeholder-shown) + label {
+    animation: floatUp 0.2s ease-out;
+}
+

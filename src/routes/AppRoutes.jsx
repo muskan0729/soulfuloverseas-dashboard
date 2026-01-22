@@ -56,7 +56,7 @@ const AppRoutes = () => {
                     }
                 />
                 <Route
-                    path="/dashboard"
+                    path="/dashboard-main"
                     element={
                         <PrivateRoute>
                             <Dashboard />

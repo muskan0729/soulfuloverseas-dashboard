@@ -1,4 +1,9 @@
-import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
+import {
+  Chart as ChartJS,
+  ArcElement,
+  Tooltip,
+  Legend,
+} from "chart.js";
 import { Pie } from "react-chartjs-2";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
@@ -7,18 +12,19 @@ export const PieChart = ({ data }) => {
   const labels = Object.keys(data || {});
   const values = Object.values(data || {});
 
-  // Modern, flat, distinct status colors
-  const statusColors = {
-    success: "#72C27F", // soft green
-    initiated: "#6AB7D6", // muted sky blue
-    pending: "#E8B679", // soft caramel (tiny gold hint)
-    refunded: "#B58BB2", // muted mauve
-    failed: "#D96C63", // warm soft red
-    other: "#8C6E63", // earthy taupe
+  /* Enterprise-grade muted palette */
+  const colors = {
+    success: "#059669",    // Blue (trust)
+    failed: "#DC2626",     // Red (alert)
+    pending: "#D97706",    // Amber (waiting)
+    refunded: "#6D28D9",   // Violet (neutral)
+    completed: "#2563EB",
+    reversed: "#6B7280",   // Gray (inactive)
+    default: "#94A3B8",
   };
 
   const backgroundColors = labels.map(
-    (status) => statusColors[status.toLowerCase()] || "#FFD700"
+    (label) => colors[label.toLowerCase()] || colors.default
   );
 
   const chartData = {
@@ -27,39 +33,68 @@ export const PieChart = ({ data }) => {
       {
         data: values,
         backgroundColor: backgroundColors,
-        borderColor: "#FFF7EF", // subtle border, keeps slices continuous
-        borderWidth: 1, // thin to avoid broken effect
-        hoverOffset: 20, // smooth hover pop
+        borderColor: "#FFFFFF",
+        borderWidth: 2,     // subtle separation
+        hoverOffset: 10,    // restrained hover
       },
     ],
   };
 
   const options = {
     responsive: true,
-    maintainAspectRatio: true,
+    maintainAspectRatio: false,
+    animation: {
+      duration: 700,
+      easing: "easeOutCubic",
+    },
     plugins: {
       legend: {
-        display: true,
         position: "bottom",
         labels: {
-          color: "#5A3A2A",
-          font: { size: 14, family: "Inter, sans-serif" },
+          color: "#374151",
+          font: {
+            family: "Inter, system-ui, sans-serif",
+            size: 12,
+            weight: "500",
+          },
+          padding: 14,
+          usePointStyle: true,
+          pointStyle: "circle",
         },
       },
       tooltip: {
-        enabled: true,
-        backgroundColor: "rgba(0,0,0,0.85)",
-        titleColor: "#FFD700",
-        bodyColor: "#fff",
-        titleFont: { family: "Inter, sans-serif", weight: "bold" },
-        bodyFont: { family: "Inter, sans-serif" },
+        backgroundColor: "#111827",
+        titleColor: "#F9FAFB",
+        bodyColor: "#E5E7EB",
+        cornerRadius: 6,
+        padding: 10,
+        titleFont: {
+          size: 13,
+          weight: "600",
+        },
+        bodyFont: {
+          size: 12,
+        },
+        callbacks: {
+          label: (ctx) => ` ${ctx.label}: ₹${ctx.raw}`,
+        },
       },
-    },
-    animation: {
-      animateRotate: true,
-      animateScale: true,
     },
   };
 
-  return <Pie data={chartData} options={options} />;
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "360px",
+        padding: "16px",
+        background: "#FFF7ED", // matches your dashboard
+        borderRadius: "14px",
+        border: "1px solid #FED7AA",
+        boxShadow: "0 4px 12px rgba(0,0,0,0.06)",
+      }}
+    >
+      <Pie data={chartData} options={options} />
+    </div>
+  );
 };

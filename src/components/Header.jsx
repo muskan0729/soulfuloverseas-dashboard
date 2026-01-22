@@ -65,7 +65,8 @@ export const Header = ({ onMenuClick }) => {
 
   return (
     //<nav className="flex items-center justify-between w-full px-4 py-3 bg-white shadow-lg shadow-indigo-500/50">
-      <nav className="h-16 flex items-center justify-between px-4 bg-white shadow-md">
+     <nav className="h-16 flex items-center justify-between px-4 shadow-md bg-gradient-to-r from-[#ffe3be] to-[#fff1e0]">
+
 
       <div className="flex items-center gap-4">
         <button onClick={onMenuClick} className="md:hidden text-2xl text-[#ac7069]">☰</button>

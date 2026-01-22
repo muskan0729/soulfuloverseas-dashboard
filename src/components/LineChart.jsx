@@ -226,7 +226,6 @@
 //   );
 // };
 
-
 import React from "react";
 import Chart from "react-apexcharts";
 
@@ -240,41 +239,89 @@ export const LineChart = ({ data }) => {
   const options = {
     chart: {
       type: "area",
-      stacked: false, // overlapping effect
+      background: "#FFF7ED",
       toolbar: { show: false },
-      animations: { enabled: true, easing: "easeinout", speed: 900 },
-      foreColor: "#5A3A2A",
+      zoom: { enabled: false },
+      animations: {
+        enabled: true,
+        easing: "easeinout",
+        speed: 800,
+      },
+      fontFamily: "Inter, system-ui, sans-serif",
+      foreColor: "#6B7280",
     },
-    stroke: { curve: "smooth", width: 3 },
-    colors: ["#72C27F", "#D96C63"], // green & red/orange
+
+    colors: ["#2563EB", "#60A5FA"],
+
+    stroke: {
+      curve: "smooth",
+      width: 3,
+    },
+
     fill: {
-      type: "solid",
-      opacity: [0.4, 0.3], // transparency for overlapping areas
+      type: "gradient",
+      gradient: {
+        shade: "light",
+        type: "vertical",
+        shadeIntensity: 0.3,
+        opacityFrom: 0.3,
+        opacityTo: 0.05,
+        stops: [0, 90, 100],
+      },
     },
-    markers: { size: 5, hover: { size: 7 } },
+
+    markers: {
+      size: 4,
+      hover: { size: 6 },
+      strokeWidth: 2,
+      strokeColors: "#ffffff",
+    },
+
+    dataLabels: { enabled: false },
+
     tooltip: {
       shared: true,
       intersect: false,
       theme: "light",
-      y: { formatter: val => `₹${val.toLocaleString()}` },
-    },
-    xaxis: {
-      categories: labels,
-      axisBorder: { color: "rgba(0,0,0,0.1)" },
-      axisTicks: { color: "rgba(0,0,0,0.1)" },
-      labels: { style: { colors: "#5A3A2A", fontSize: "13px" } },
-    },
-    yaxis: {
-      labels: {
-        style: { colors: "#5A3A2A", fontSize: "13px" },
-        formatter: val => `₹${val.toLocaleString()}`,
+      y: {
+        formatter: val =>
+          `₹${val.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}`,
       },
     },
+
     grid: {
-      borderColor: "rgba(0,0,0,0.05)",
-      row: { colors: ["transparent", "#FFF7EF"], opacity: 0.3 },
+      borderColor: "#E8D8B8",
+      strokeDashArray: 4,
+      padding: { left: 10, right: 10 },
     },
-    legend: { show: true, position: "bottom", labels: { colors: "#5A3A2A" } },
+
+    xaxis: {
+      categories: labels,
+      axisBorder: { show: false },
+      axisTicks: { show: false },
+      labels: { style: { fontSize: "12px", colors: "#6B7280" } },
+    },
+
+    yaxis: {
+      labels: {
+        formatter: val =>
+          `₹${val.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}`,
+        style: { fontSize: "12px", colors: "#6B7280" },
+      },
+    },
+
+    legend: {
+      position: "top",
+      horizontalAlign: "right",
+      markers: { radius: 12 },
+      labels: { colors: "#374151" },
+    },
   };
 
   const series = [
@@ -283,10 +330,8 @@ export const LineChart = ({ data }) => {
   ];
 
   return (
-    <div className="w-full h-[320px] md:h-[380px] bg-[#FFF7EF] rounded-xl p-4 md:p-6 shadow-md">
+    <div className="w-full h-[320px] md:h-[380px] bg-[#FFF7ED] rounded-2xl border border-[#F5D9A6] p-4 md:p-6 shadow-sm">
       <Chart options={options} series={series} type="area" height="100%" />
     </div>
   );
 };
-
-

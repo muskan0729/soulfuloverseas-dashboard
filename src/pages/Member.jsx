@@ -55,44 +55,52 @@ export const Member = () => {
     }
   };
 
-  // Approve KYC
+
+
   const handleApprove = async (userId) => {
     try {
-      await verify({ user_id: userId, action: "approve" });
+      const res = await verify({ user_id: userId, action: "approve" });
+
       toast.success("KYC Approved");
 
-      // Update UI locally
-      setMerchantData((prev) =>
-        prev.map((item) =>
-          item.id === userId ? { ...item, kyc_status: "approved" } : item
-        )
-      );
-      setSelectedMerchant((prev) => ({ ...prev, kyc_status: "approved" }));
+      // update modal instantly
+      setSelectedMerchant((prev) => ({
+        ...prev,
+        kyc: 1,
+        kyc_status: "completed",
+      }));
+
+      // refresh table row from backend
+      refetchOfMerchants();
+
     } catch (err) {
-      console.error(err);
-      toast.error("Failed to approve KYC");
+      toast.error(err.message || "Failed to approve KYC");
     }
   };
+
 
   const handleReject = async (userId) => {
     const reason = prompt("Reason for rejection:");
     if (!reason) return;
+
     try {
-      await verify({ user_id: userId, action: "reject", reason });
+      const res = await verify({ user_id: userId, action: "reject", reason });
+
       toast.error("KYC Rejected");
 
-      // Update UI locally
-      setMerchantData((prev) =>
-        prev.map((item) =>
-          item.id === userId ? { ...item, kyc_status: "rejected" } : item
-        )
-      );
-      setSelectedMerchant((prev) => ({ ...prev, kyc_status: "rejected" }));
+      setSelectedMerchant((prev) => ({
+        ...prev,
+        kyc: 0,
+        kyc_status: "rejected",
+      }));
+
+      refetchOfMerchants();
+
     } catch (err) {
-      console.error(err);
-      toast.error("Failed to reject KYC");
+      toast.error(err.message || "Failed to reject KYC");
     }
   };
+
   const handleCredentialChange = async (merchantId, credentialId) => {
     try {
       await updateCredential({ id: merchantId, credentials_id: Number(credentialId) });
@@ -184,29 +192,6 @@ export const Member = () => {
   // Only compute missingFields if selectedMerchant is not null
   const missingFields = selectedMerchant ? getMissingKycFields(selectedMerchant) : [];
 
-  // const isKycIncomplete = (merchant) => {
-  //   if (
-  //     !merchant.name ||
-  //     !merchant.email ||
-  //     !merchant.mobile_no ||
-  //     !merchant.company_type ||
-  //     !merchant.address ||
-  //     !merchant.bank_account_no ||
-  //     !merchant.ifsc_code ||
-  //     !merchant.company_pan_no_doc ||
-  //     !merchant.company_gst_no_doc ||
-  //     !merchant.cancel_cheque_doc ||
-  //     !merchant.kycvideo // <-- check video
-  //   ) {
-  //     return true;
-  //   }
-
-  //   // Also check directors
-  //   if (!merchant.director_info || merchant.director_info.length === 0) return true;
-
-  //   return false;
-  // };
-
 
 
   // Format merchant data for table
@@ -233,11 +218,13 @@ export const Member = () => {
           </div>
         ) : item.payin_at_onboard;
 
-      const kyc_status = item.kyc_approved
+      const kyc_status = item.kyc === 1
         ? "approved"
-        : item.kyc_rejected
+        : item.kyc_status === "rejected"
           ? "rejected"
-          : "pending";
+          : item.kyc_status === "completed"
+            ? "pending" // video uploaded but not approved yet
+            : "not_uploaded";
 
       return {
         sqno: index + 1,
@@ -322,6 +309,7 @@ export const Member = () => {
       />
     ),
     kyc_details: (
+      
       <Button
         onClick={() => openKycModal(row.id)}
         className={`px-3 py-1 rounded ${row.kyc_status === "approved"
@@ -330,15 +318,32 @@ export const Member = () => {
             ? "bg-red-600 text-white"
             : "bg-blue-600 text-white hover:bg-blue-700"
           }`}
+          disabled={row.kyc_status === "approved" || row.kyc_status === "rejected" || row.kyc_status === "not_uploaded"}
+
       >
         {row.kyc_status === "approved"
           ? "Approved ✅"
           : row.kyc_status === "rejected"
             ? "Rejected ❌"
             : "Verify"}
+           
       </Button>
     ),
   }));
+
+
+  //const isVideoUploaded = selectedMerchant?.kyc_status === "completed";
+  const isVideoUploaded = selectedMerchant?.kyc_status === "completed" || selectedMerchant?.kyc_status === "pending";
+
+
+  const isApproved = selectedMerchant?.kyc === 1;
+
+  const isRejected = selectedMerchant?.kyc_status === "rejected";
+
+  const canVerify = isVideoUploaded && !isApproved && !isRejected;
+
+
+
 
   return (
     <div className="p-4 space-y-4">
@@ -382,146 +387,148 @@ export const Member = () => {
 
       {/* KYC Modal */}
       {kycModalVisible && selectedMerchant && (
-  <div
-    className="fixed inset-0 bg-black/40 flex justify-center items-start pt-10 z-50"
-    onClick={() => setKycModalVisible(false)}
-  >
-    <div
-      className="bg-[#fff7ef] w-[900px] max-h-[90vh] overflow-y-auto p-6 rounded-lg shadow-lg"
-      onClick={(e) => e.stopPropagation()}
-    >
-      {/* WARNING FOR MISSING FIELDS */}
-      {missingFields.length > 0 && (
-        <div className="text-red-600 font-semibold mb-4">
-          <p>⚠ The following KYC details are missing:</p>
-          <ul className="list-disc list-inside">
-            {missingFields.map((field, idx) => (
-              <li key={idx}>{field}</li>
-            ))}
-          </ul>
-        </div>
-      )}
+        <div
+          className="fixed inset-0 bg-black/40 flex justify-center items-start pt-10 z-50"
+          onClick={() => setKycModalVisible(false)}
+        >
+          <div
+            className="bg-[#fff7ef] w-[900px] max-h-[90vh] overflow-y-auto p-6 rounded-lg shadow-lg"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* WARNING FOR MISSING FIELDS */}
+            {missingFields.length > 0 && (
+              <div className="text-red-600 font-semibold mb-4">
+                <p>⚠ The following KYC details are missing:</p>
+                <ul className="list-disc list-inside">
+                  {missingFields.map((field, idx) => (
+                    <li key={idx}>{field}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-      <h2 className="text-xl font-bold mb-4">KYC Verification</h2>
+            <h2 className="text-xl font-bold mb-4">KYC Verification</h2>
 
-              <div className="grid grid-cols-2 gap-4 mb-4">
-                {/* Personal & Business Info */}
-                <div>
-                  <p className="font-semibold">Business Name:</p>
-                  <p>{selectedMerchant.name}</p>
-                </div>
-                <div>
-                  <p className="font-semibold">Email:</p>
-                  <p>{selectedMerchant.email}</p>
-                </div>
-                <div>
-                  <p className="font-semibold">Mobile:</p>
-                  <p>{selectedMerchant.mobile_no}</p>
-                </div>
-                <div>
-                  <p className="font-semibold">Company Type:</p>
-                  <p>{selectedMerchant.company_type}</p>
-                </div>
-                <div>
-                  <p className="font-semibold">MCC:</p>
-                  <p>{selectedMerchant.business_mcc}</p>
-                </div>
-                <div>
-                  <p className="font-semibold">Date of Incorporation:</p>
-                  <p>{selectedMerchant.date_of_incorporation}</p>
-                </div>
-                <div>
-                  <p className="font-semibold">Address:</p>
-                  <p>{selectedMerchant.address}, {selectedMerchant.city}, {selectedMerchant.district}, {selectedMerchant.state} - {selectedMerchant.pin_code}</p>
-                </div>
-                <div>
-                  <p className="font-semibold">Bank Account:</p>
-                  <p>{selectedMerchant.account_holder_name} | {selectedMerchant.bank_account_no} | IFSC: {selectedMerchant.ifsc_code}</p>
-                </div>
-
-                {/* Documents */}
-                <div>
-                  <p className="font-semibold">PAN:</p>
-                  {selectedMerchant.company_pan_no_doc ? (
-                    <a href={`${BASE_URL}${selectedMerchant.company_pan_no_doc}`} target="_blank" rel="noreferrer" className="text-blue-600 underline">View PAN Doc</a>
-                  ) : <p>Not uploaded</p>}
-                </div>
-                <div>
-                  <p className="font-semibold">GST:</p>
-                  {selectedMerchant.company_gst_no_doc ? (
-                    <a href={`${BASE_URL}${selectedMerchant.company_gst_no_doc}`} target="_blank" rel="noreferrer" className="text-blue-600 underline">View GST Doc</a>
-                  ) : <p>Not uploaded</p>}
-                </div>
-                <div>
-                  <p className="font-semibold">Cancelled Cheque:</p>
-                  {selectedMerchant.cancel_cheque_doc ? (
-                    <a href={`${BASE_URL}${selectedMerchant.cancel_cheque_doc}`} target="_blank" rel="noreferrer" className="text-blue-600 underline">View Cheque</a>
-                  ) : <p>Not uploaded</p>}
-                </div>
-
-                {/* Directors */}
-                {selectedMerchant.director_info?.map((d, idx) => (
-                  <div key={idx} className="md:col-span-2 border-t pt-2 mt-2">
-                    <p className="font-semibold">Director {idx + 1}:</p>
-                    <p>Name: {d.director_name}</p>
-                    <p>Gender: {d.director_gender}</p>
-                    <p>PAN: {d.director_pan_no} {d.user_pan_doc && <a href={`${BASE_URL}${d.user_pan_doc}`} target="_blank" rel="noreferrer" className="text-blue-600 underline ml-2">View PAN</a>}</p>
-                    <p>Aadhar: {d.director_aadhar_no} {d.user_addhar_doc && <a href={`${BASE_URL}${d.user_addhar_doc}`} target="_blank" rel="noreferrer" className="text-blue-600 underline ml-2">View Aadhar</a>}</p>
-                    <p>DOB: {d.director_dob}</p>
-                  </div>
-                ))}
-
-                {/* Website */}
-                {selectedMerchant.website_url && (
-                  <div className="md:col-span-2">
-                    <p className="font-semibold">Website:</p>
-                    <p><a href={selectedMerchant.website_url} target="_blank" rel="noreferrer" className="text-blue-600 underline">{selectedMerchant.website_url}</a></p>
-                  </div>
-                )}
-
-                {/* KYC Video */}
-                {selectedMerchant.kycvideo && (
-                  <div className="md:col-span-2 mb-4">
-                    <p className="font-semibold mb-1">KYC Video:</p>
-                    <video src={`${BASE_URL}${selectedMerchant.kycvideo}`} controls className="w-full rounded" />
-                  </div>
-                )}
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              {/* Personal & Business Info */}
+              <div>
+                <p className="font-semibold">Business Name:</p>
+                <p>{selectedMerchant.name}</p>
+              </div>
+              <div>
+                <p className="font-semibold">Email:</p>
+                <p>{selectedMerchant.email}</p>
+              </div>
+              <div>
+                <p className="font-semibold">Mobile:</p>
+                <p>{selectedMerchant.mobile_no}</p>
+              </div>
+              <div>
+                <p className="font-semibold">Company Type:</p>
+                <p>{selectedMerchant.company_type}</p>
+              </div>
+              <div>
+                <p className="font-semibold">MCC:</p>
+                <p>{selectedMerchant.business_mcc}</p>
+              </div>
+              <div>
+                <p className="font-semibold">Date of Incorporation:</p>
+                <p>{selectedMerchant.date_of_incorporation}</p>
+              </div>
+              <div>
+                <p className="font-semibold">Address:</p>
+                <p>{selectedMerchant.address}, {selectedMerchant.city}, {selectedMerchant.district}, {selectedMerchant.state} - {selectedMerchant.pin_code}</p>
+              </div>
+              <div>
+                <p className="font-semibold">Bank Account:</p>
+                <p>{selectedMerchant.account_holder_name} | {selectedMerchant.bank_account_no} | IFSC: {selectedMerchant.ifsc_code}</p>
               </div>
 
-              <div className="flex justify-end gap-2 mt-4">
-                <Button
-                  onClick={() => handleApprove(selectedMerchant.id)}
-                  disabled={selectedMerchant.kyc_status !== "pending" || missingFields.length > 0} // <-- add missingFields check
-                  className={`px-4 py-2 rounded ${selectedMerchant.kyc_status !== "pending" || missingFields.length > 0
-                      ? "bg-gray-400 cursor-not-allowed"
-                      : "bg-green-600 hover:bg-green-700 text-white"
-                    }`}
-                >
-                  Accept
-                </Button>
-
-                <Button
-                  onClick={() => handleReject(selectedMerchant.id)}
-                  disabled={selectedMerchant.kyc_status !== "pending"}
-                  className={`px-4 py-2 rounded ${selectedMerchant.kyc_status !== "pending"
-                    ? "bg-gray-400 cursor-not-allowed"
-                    : "bg-red-600 hover:bg-red-700 text-white"
-                    }`}
-                >
-                  Reject
-                </Button>
-
-                <Button
-                  onClick={() => setKycModalVisible(false)}
-                  className="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400"
-                >
-                  Close
-                </Button>
+              {/* Documents */}
+              <div>
+                <p className="font-semibold">PAN:</p>
+                {selectedMerchant.company_pan_no_doc ? (
+                  <a href={`${BASE_URL}${selectedMerchant.company_pan_no_doc}`} target="_blank" rel="noreferrer" className="text-blue-600 underline">View PAN Doc</a>
+                ) : <p>Not uploaded</p>}
+              </div>
+              <div>
+                <p className="font-semibold">GST:</p>
+                {selectedMerchant.company_gst_no_doc ? (
+                  <a href={`${BASE_URL}${selectedMerchant.company_gst_no_doc}`} target="_blank" rel="noreferrer" className="text-blue-600 underline">View GST Doc</a>
+                ) : <p>Not uploaded</p>}
+              </div>
+              <div>
+                <p className="font-semibold">Cancelled Cheque:</p>
+                {selectedMerchant.cancel_cheque_doc ? (
+                  <a href={`${BASE_URL}${selectedMerchant.cancel_cheque_doc}`} target="_blank" rel="noreferrer" className="text-blue-600 underline">View Cheque</a>
+                ) : <p>Not uploaded</p>}
               </div>
 
+              {/* Directors */}
+              {selectedMerchant.director_info?.map((d, idx) => (
+                <div key={idx} className="md:col-span-2 border-t pt-2 mt-2">
+                  <p className="font-semibold">Director {idx + 1}:</p>
+                  <p>Name: {d.director_name}</p>
+                  <p>Gender: {d.director_gender}</p>
+                  <p>PAN: {d.director_pan_no} {d.user_pan_doc && <a href={`${BASE_URL}${d.user_pan_doc}`} target="_blank" rel="noreferrer" className="text-blue-600 underline ml-2">View PAN</a>}</p>
+                  <p>Aadhar: {d.director_aadhar_no} {d.user_addhar_doc && <a href={`${BASE_URL}${d.user_addhar_doc}`} target="_blank" rel="noreferrer" className="text-blue-600 underline ml-2">View Aadhar</a>}</p>
+                  <p>DOB: {d.director_dob}</p>
+                </div>
+              ))}
+
+              {/* Website */}
+              {selectedMerchant.website_url && (
+                <div className="md:col-span-2">
+                  <p className="font-semibold">Website:</p>
+                  <p><a href={selectedMerchant.website_url} target="_blank" rel="noreferrer" className="text-blue-600 underline">{selectedMerchant.website_url}</a></p>
+                </div>
+              )}
+
+              {/* KYC Video */}
+              {selectedMerchant.kycvideo && (
+                <div className="md:col-span-2 mb-4">
+                  <p className="font-semibold mb-1">KYC Video:</p>
+                  <video src={`${BASE_URL}${selectedMerchant.kycvideo}`} controls className="w-full rounded" />
+                </div>
+              )}
             </div>
+
+            <div className="flex justify-end gap-2 mt-4">
+              <Button
+                onClick={() => handleApprove(selectedMerchant.id)}
+                disabled={!canVerify || missingFields.length > 0}
+                className={`px-4 py-2 rounded ${!canVerify || missingFields.length > 0
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-green-600 hover:bg-green-700 text-white"
+                  }`}
+              >
+                Accept
+              </Button>
+
+
+              <Button
+                onClick={() => handleReject(selectedMerchant.id)}
+                disabled={!canVerify}
+                className={`px-4 py-2 rounded ${!canVerify
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-red-600 hover:bg-red-700 text-white"
+                  }`}
+              >
+                Reject
+              </Button>
+
+
+              <Button
+                onClick={() => setKycModalVisible(false)}
+                className="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400"
+              >
+                Close
+              </Button>
+            </div>
+
           </div>
-        
+        </div>
+
       )
       }
       <SchemeModal showModal={showModal} handleModal={() => setShowModal(!showModal)} />

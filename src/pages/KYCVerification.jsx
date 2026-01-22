@@ -135,96 +135,45 @@ const KYCVerification = () => {
     }
   };
 
-  // const handleSubmit = async () => {
-  //   if (!videoBlob && !uploadedFile) {
-  //     setErrors("Please record or upload a video.");
-  //     return;
-  //   }
 
-  //   try {
-  //     const formData = new FormData();
-
-  //     if (videoBlob) {
-  //       formData.append("kycvideo", videoBlob, "kyc_video.webm");
-  //     } else {
-  //       formData.append("kycvideo", uploadedFile);
-  //     }
-
-  //     formData.append("email", merchantData.email);
-
-  //     const res = await execute(formData);
-
-  //     console.log("KYC upload success", res);
-
-  //     // ✅ Decide redirect based on login status
-  //     const token = localStorage.getItem("token");
-
-  //     if (res?.status === true && res?.data?.kyc_status === "completed") {
-  //       if (token) {
-  //         // Logged-in user
-  //         showToast("KYC submitted successfully", "success");
-
-  //         // For logged-in user
-  //         setTimeout(() => {
-  //           navigate("/dashboard", { replace: true });
-  //         }, 1500);
-  //       } else {
-  //         // Registered but not logged in
-  //         showToast("KYC submitted successfully", "success");
-
-  //         // For not logged-in user
-  //         setTimeout(() => {
-  //           navigate("/", { replace: true });
-  //         }, 1500);
-  //         //navigate("/", { replace: true }); // login page
-  //       }
-  //     }
-
-  //   } catch (err) {
-  //     console.error(err);
-  //     setErrors(err?.message || "Video upload failed");
-  //   }
-  // };
-const handleSubmit = async () => {
-  if (!videoBlob && !uploadedFile) {
-    setErrors("Please record or upload a video.");
-    return;
-  }
-
-  try {
-    const formData = new FormData();
-
-    if (videoBlob) {
-      formData.append("kycvideo", videoBlob, "kyc_video.webm");
-    } else {
-      formData.append("kycvideo", uploadedFile);
+  const handleSubmit = async () => {
+    if (!videoBlob && !uploadedFile) {
+      setErrors("Please record or upload a video.");
+      return;
     }
 
-    formData.append("email", merchantData.email);
+    try {
+      const formData = new FormData();
 
-    const res = await execute(formData);
-    console.log("KYC upload success", res);
+      if (videoBlob) {
+        formData.append("kycvideo", videoBlob, "kyc_video.webm");
+      } else {
+        formData.append("kycvideo", uploadedFile);
+      }
 
-    if (res?.status === true && res?.data?.kyc_status === "completed") {
-      showToast("KYC submitted successfully", "success");
+      formData.append("email", merchantData.email);
 
-      const token = localStorage.getItem("token"); // Check login status
+      const res = await execute(formData);
+      console.log("KYC upload success", res);
 
-      setTimeout(() => {
-        if (token) {
-          // Logged-in user → redirect to dashboard
-          navigate("/dashboard", { replace: true });
-        } else {
-          // Not logged-in → redirect to login page
+      if (res?.status === true && res?.data?.kyc_status === "completed") {
+        showToast(
+          "KYC submitted successfully. Please login after admin verification.",
+          "success"
+        );
+
+        localStorage.removeItem("token");
+
+        setTimeout(() => {
           navigate("/login", { replace: true });
-        }
-      }, 1500); // Delay for toast visibility
+        }, 1500);
+
+      }
+    } catch (err) {
+      console.error(err);
+      setErrors(err?.message || "Video upload failed");
     }
-  } catch (err) {
-    console.error(err);
-    setErrors(err?.message || "Video upload failed");
-  }
-};
+  };
 
 
   useEffect(() => {
@@ -310,7 +259,63 @@ const handleSubmit = async () => {
           </label>
         </div>
       </div>
+<div className="bg-white border rounded-2xl p-6 mb-6 shadow-sm">
+        <div className="flex items-center gap-2 mb-5">
+          <span className="text-lg">🎯</span>
+          <h4 className="text-base font-semibold text-gray-800">
+            Recording Guidelines
+          </h4>
+        </div>
 
+        <div className="grid md:grid-cols-2 gap-6 text-sm font-inter">
+
+          {/* DOs */}
+          <div className="bg-gradient-to-r from-green-50 to-green-100 border-l-4 border-green-600 rounded-2xl shadow-md p-6 flex flex-col gap-5">
+            <h5 className="flex items-center gap-3 text-lg font-semibold text-gray-800">
+              <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-green-200 text-green-700 font-bold">✓</span>
+              Do’s
+            </h5>
+            <ul className="flex flex-col gap-3">
+              <li className="flex items-center gap-3">
+                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-lg">💡</span>
+                <span className="text-gray-700 leading-tight">Sit in a well-lit room</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-lg">🪪</span>
+                <span className="text-gray-700 leading-tight">Keep PAN & Aadhar clearly visible</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-lg">👁️</span>
+                <span className="text-gray-700 leading-tight">Look straight into the camera</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* DON’Ts */}
+          <div className="bg-gradient-to-r from-red-50 to-red-100 border-l-4 border-red-600 rounded-2xl shadow-md p-6 flex flex-col gap-5">
+            <h5 className="flex items-center gap-3 text-lg font-semibold text-gray-800">
+              <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-red-200 text-red-700 font-bold">✕</span>
+              Don’ts
+            </h5>
+            <ul className="flex flex-col gap-3">
+              <li className="flex items-center gap-3">
+                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-lg">🧢</span>
+                <span className="text-gray-700 leading-tight">Do not wear caps or sunglasses</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-lg">🔊</span>
+                <span className="text-gray-700 leading-tight">Avoid background noise</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-lg">⏸️</span>
+                <span className="text-gray-700 leading-tight">Do not pause or cut the video</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
 
       {/* Webcam / Video Recording */}
       <div className="bg-white p-6 rounded-2xl shadow-md mb-6 border">
@@ -383,63 +388,7 @@ const handleSubmit = async () => {
           </div>
         )}
       </div>
-      <div className="bg-white border rounded-2xl p-6 mb-6 shadow-sm">
-        <div className="flex items-center gap-2 mb-5">
-          <span className="text-lg">🎯</span>
-          <h4 className="text-base font-semibold text-gray-800">
-            Recording Guidelines
-          </h4>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6 text-sm font-inter">
-
-          {/* DOs */}
-          <div className="bg-gradient-to-r from-green-50 to-green-100 border-l-4 border-green-600 rounded-2xl shadow-md p-6 flex flex-col gap-5">
-            <h5 className="flex items-center gap-3 text-lg font-semibold text-gray-800">
-              <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-green-200 text-green-700 font-bold">✓</span>
-              Do’s
-            </h5>
-            <ul className="flex flex-col gap-3">
-              <li className="flex items-center gap-3">
-                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-lg">💡</span>
-                <span className="text-gray-700 leading-tight">Sit in a well-lit room</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-lg">🪪</span>
-                <span className="text-gray-700 leading-tight">Keep PAN & Aadhar clearly visible</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-lg">👁️</span>
-                <span className="text-gray-700 leading-tight">Look straight into the camera</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* DON’Ts */}
-          <div className="bg-gradient-to-r from-red-50 to-red-100 border-l-4 border-red-600 rounded-2xl shadow-md p-6 flex flex-col gap-5">
-            <h5 className="flex items-center gap-3 text-lg font-semibold text-gray-800">
-              <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-red-200 text-red-700 font-bold">✕</span>
-              Don’ts
-            </h5>
-            <ul className="flex flex-col gap-3">
-              <li className="flex items-center gap-3">
-                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-lg">🧢</span>
-                <span className="text-gray-700 leading-tight">Do not wear caps or sunglasses</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-lg">🔊</span>
-                <span className="text-gray-700 leading-tight">Avoid background noise</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-lg">⏸️</span>
-                <span className="text-gray-700 leading-tight">Do not pause or cut the video</span>
-              </li>
-            </ul>
-          </div>
-
-        </div>
-
-      </div>
+      
 
       {/* File Upload Fallback */}
       <div className="bg-white p-6 rounded-xl shadow-md mb-6">

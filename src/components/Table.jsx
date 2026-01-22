@@ -7,6 +7,8 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { CustomSelect } from "./CustomSelect";
 import CardRow from "./CardRow";
+import CardRowSkeleton from "./CardRowSkeleton";
+
 
 const Table = ({
   columns,
@@ -136,6 +138,8 @@ const Table = ({
     "Dec",
   ];
   const years = Array.from({ length: 20 }, (_, i) => 2020 + i);
+  const isLoading = !data;
+
 
   const customHeader = ({ date, changeMonth, changeYear }) => (
     <div className="flex justify-between items-center px-2 py-1 bg-gradient-to-r from-[#FFC892] to-[#FECE9D] rounded-t-lg">
@@ -463,28 +467,36 @@ const exportCSV = () => {
 
 
       <div className="w-full overflow-x-hidden">
+  {isLoading ? (
+    Array.from({ length: entriesPerPage }).map((_, i) => (
+      <CardRowSkeleton
+        key={i}
+        columnsCount={columns.length}
+        showDelete={showDeleteColumn}
+      />
+    ))
+  ) : filteredData.length > 0 ? (
+    filteredData
+      .slice(
+        (currentPage - 1) * entriesPerPage,
+        currentPage * entriesPerPage
+      )
+      .map((row) => (
+        <CardRow
+          key={row.id}
+          row={row}
+          columns={columns}
+          showDelete={showDeleteColumn}
+          onDelete={handleConfirmModal}
+        />
+      ))
+  ) : (
+    <div className="text-center text-[#5A3A2A] py-6 font-medium bg-[#FFF7EF] border border-[#FFD6A6] rounded-lg">
+      No data found
+    </div>
+  )}
+</div>
 
-        {filteredData.length > 0 ? (
-          filteredData
-            .slice(
-              (currentPage - 1) * entriesPerPage,
-              currentPage * entriesPerPage
-            )
-            .map((row) => (
-              <CardRow
-                key={row.id}
-                row={row}
-                columns={columns}
-                showDelete={showDeleteColumn}
-                onDelete={handleConfirmModal}
-              />
-            ))
-        ) : (
-          <div className="text-center text-[#5A3A2A] py-6 font-medium bg-[#FFF7EF] border border-[#FFD6A6] rounded-lg">
-            No data found
-          </div>
-        )}
-      </div>
 
       {/* PAGINATION */}
       {showPagination && filteredData.length > 0 && (
